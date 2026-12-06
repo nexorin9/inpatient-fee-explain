@@ -1,0 +1,499 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-27",
+  "title": "执行科室与开立科室不一致 · 疑似串床或科室记错",
+  "category": "reject_dept_mismatch",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "G1-N-055",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "医嘱由普外科开立，执行记录却在重症医学科——执行科室与开立科室不一致，不能认定这笔输液是哪一床做的",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1901",
+          "admission_no": "ZY20260318003",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-17 09:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260316001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260318003",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-17 08:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-17 09:20:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "重症医学科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "科室错位：可能是串床也可能科室记错，一律交人工核实",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-056",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "肌注医嘱开立在普外科，执行记录科室为骨科",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1902",
+          "admission_no": "ZY20260318003",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-18 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316002",
+            "admission_no": "ZY20260318003",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-18 08:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319002",
+            "order_no": "O20260316002",
+            "exec_time": "2026-03-18 09:20:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "骨科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同院不同科室执行：科室口径不一致",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-057",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "监测医嘱开立在普外科，执行在外科重症监护室",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1903",
+          "admission_no": "ZY20260318003",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-19 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260316003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316003",
+            "admission_no": "ZY20260318003",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-18 21:00:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319003",
+            "order_no": "O20260316003",
+            "exec_time": "2026-03-19 00:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "外科重症监护室",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "转入 ICU 后仍按原科室医嘱记费，须人工核实",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-058",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "换药医嘱开立在普外科，执行在烧伤整形科",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1904",
+          "admission_no": "ZY20260318003",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-20 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316004",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316004",
+            "admission_no": "ZY20260318003",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-20 09:40:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319004",
+            "order_no": "O20260316004",
+            "exec_time": "2026-03-20 09:55:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "烧伤整形科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "科室不一致",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-059",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "耗材医嘱开立在普外科，执行记录科室为心血管内科",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1905",
+          "admission_no": "ZY20260318003",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-21 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260316005",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316005",
+            "admission_no": "ZY20260318003",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-21 08:50:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319005",
+            "order_no": "O20260316005",
+            "exec_time": "2026-03-21 09:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "心血管内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "耗材执行科室错位",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-060",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "雾化医嘱开立在普外科，执行在神经外科",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1906",
+          "admission_no": "ZY20260318003",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316006",
+            "admission_no": "ZY20260318003",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-22 08:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319006",
+            "order_no": "O20260316006",
+            "exec_time": "2026-03-22 09:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "神经外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "科室错位",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    },
+    {
+      "case_id": "G1-N-061",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-27",
+      "category": "reject_dept_mismatch",
+      "expected_verdict": "rejected",
+      "expected_basis": "留置医嘱开立在普外科，执行在泌尿外科",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1907",
+          "admission_no": "ZY20260318003",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-23 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260316007",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316007",
+            "admission_no": "ZY20260318003",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-22 21:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!8"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319007",
+            "order_no": "O20260316007",
+            "exec_time": "2026-03-23 00:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!8"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "科室错位：可能是请泌尿科协助置管，须人工确认",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "执行科室与开立科室不一致 · 疑似串床或科室记错"
+      }
+    }
+  ]
+}

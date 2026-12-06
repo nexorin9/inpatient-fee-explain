@@ -1,0 +1,459 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-01",
+  "title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "G1-P-001",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "费用行直接带医嘱号；医嘱与费用同属一次住院；费用落在医嘱开立后的计费窗口内；计费方式一致；护理执行记录存在且执行科室与开立科室一致",
+      "expected_binding": {
+        "order_no": "O20260312001",
+        "execution_no": "E20260312001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F001",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-12 09:20:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260312001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-12 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312001",
+            "order_no": "O20260312001",
+            "exec_time": "2026-03-12 09:30:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "开立 08:30 → 费用 09:20 → 执行 09:30，四层全中",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    },
+    {
+      "case_id": "G1-P-002",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "同一医嘱的第二次执行；夜间执行时间与费用时间就近匹配；执行科室一致",
+      "expected_binding": {
+        "order_no": "O20260312001",
+        "execution_no": "E20260312002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F002",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-12 21:40:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260312001",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-12 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312002",
+            "order_no": "O20260312001",
+            "exec_time": "2026-03-12 21:50:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "21:50 执行，费用 21:40 先记费后补执行签，仍可对应",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    },
+    {
+      "case_id": "G1-P-003",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "跨自然日执行：03-12 开立、03-13 09:10 执行，费用 03-13 09:20 记在同一计费窗口内",
+      "expected_binding": {
+        "order_no": "O20260312001",
+        "execution_no": "E20260312003",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F003",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-13 09:20:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260312001",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-12 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312003",
+            "order_no": "O20260312001",
+            "exec_time": "2026-03-13 09:10:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "跨自然日须打 cross_day 标记，但不得因此拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    },
+    {
+      "case_id": "G1-P-004",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "费用行未带医嘱号，按住院号 + 项目码取候选，唯一命中 03-15 开立的医嘱；执行记录存在且科室一致",
+      "expected_binding": {
+        "order_no": "O20260312002",
+        "execution_no": "E20260312004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F004",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-15 10:05:00+08:00",
+          "category_14": "11",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-15 08:10:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312004",
+            "order_no": "O20260312002",
+            "exec_time": "2026-03-15 10:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "导出常见形态：费用明细不带医嘱号，靠项目码 + 时间窗收敛",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    },
+    {
+      "case_id": "G1-P-005",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "住院第 8 天收费，医嘱 03-15 开立，距开立 4 天，在 7 天计费窗口内；执行记录在费用附近",
+      "expected_binding": {
+        "order_no": "O20260312002",
+        "execution_no": "E20260312005",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F005",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 09:20:00+08:00",
+          "category_14": "11",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-15 08:10:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312005",
+            "order_no": "O20260312002",
+            "exec_time": "2026-03-19 09:30:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按次/按量项目跨多日属常态，不按住院天数一刀切",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    },
+    {
+      "case_id": "G1-P-006",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-01",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "退费冲减行与原收费同日、同一医嘱，同样可回溯到原医嘱与执行记录；金额为负不影响可解释性",
+      "expected_binding": {
+        "order_no": "O20260312001",
+        "execution_no": "E20260312001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F006",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "-12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-12 11:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260312001",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-12 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312001",
+            "order_no": "O20260312001",
+            "exec_time": "2026-03-12 09:30:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "负金额行也要能讲清楚：讲的是「这笔为什么被冲减」",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "静脉输液（按次）· 医嘱号直连 + 护理执行记录"
+      }
+    }
+  ]
+}

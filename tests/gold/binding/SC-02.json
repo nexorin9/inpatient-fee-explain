@@ -1,0 +1,534 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-02",
+  "title": "血常规等检验项目（按次）· 检验科执行 + 采血配套",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "G1-P-007",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "医嘱号直连；检验医嘱由检验科开立、检验科执行，开立科室与执行科室一致；采血与化验各归各的医嘱",
+      "expected_binding": {
+        "order_no": "O20260313001",
+        "execution_no": "E20260313001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F101",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-13 08:40:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-13 08:00:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313001",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 08:35:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "送检项目：检验申请在检验科开立、在检验科执行，科室口径与治疗类一致",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-008",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "第二次抽血不带医嘱号，按住院号 + 项目码取候选，同一医嘱多次执行时按执行时间就近匹配",
+      "expected_binding": {
+        "order_no": "O20260313001",
+        "execution_no": "E20260313002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F102",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-13 15:20:00+08:00",
+          "category_14": "08",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-13 08:00:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313002",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 15:15:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目同住院多次执行，取离费用时间最近的一条执行记录",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-009",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "隔日复查，医嘱与执行同在 03-16 上午，费用紧随执行记录",
+      "expected_binding": {
+        "order_no": "O20260313002",
+        "execution_no": "E20260313003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F103",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-16 07:55:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313002",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-16 07:30:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313003",
+            "order_no": "O20260313002",
+            "exec_time": "2026-03-16 07:50:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "常规复查，四层全中",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-010",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "项目码不同（血常规+分类 vs 血常规），医嘱号直连，绑定不依赖项目名相似度",
+      "expected_binding": {
+        "order_no": "O20260313004",
+        "execution_no": "E20260313004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F104",
+          "admission_no": "ZY20260312001",
+          "item_code": "0320017",
+          "item_name": "血常规+分类检查",
+          "amount": "30.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-18 09:15:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313004",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313004",
+            "admission_no": "ZY20260312001",
+            "item_code": "0320017",
+            "order_content": "血常规+分类检查，按次",
+            "order_time": "2026-03-18 08:40:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313004",
+            "order_no": "O20260313004",
+            "exec_time": "2026-03-18 09:00:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同名相近项目靠医嘱号区分，不靠字符串猜",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-011",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "加急费单独一条医嘱，与常规血常规并行开立，靠医嘱号各自绑定",
+      "expected_binding": {
+        "order_no": "O20260313005",
+        "execution_no": "E20260313005",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F105",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302006",
+          "item_name": "血常规检查（加急）",
+          "amount": "40.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-16 07:55:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313005",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313005",
+            "admission_no": "ZY20260312001",
+            "item_code": "0302006",
+            "order_content": "血常规检查（加急），按次",
+            "order_time": "2026-03-16 07:30:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313005",
+            "order_no": "O20260313005",
+            "exec_time": "2026-03-16 07:50:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一时点两个同族项目，医嘱号直连不产生歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-012",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "出院当天早晨的复查，距 03-16 开立 3 天，仍在计费窗口内",
+      "expected_binding": {
+        "order_no": "O20260313002",
+        "execution_no": "E20260313003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F106",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 08:00:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313002",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-16 07:30:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313003",
+            "order_no": "O20260313002",
+            "exec_time": "2026-03-16 07:50:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "出院当天仍有常规复查，不按出院日一刀切拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    },
+    {
+      "case_id": "G1-P-013",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-02",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "采血与化验分两条医嘱，采血这一笔由采血医嘱直连绑定",
+      "expected_binding": {
+        "order_no": "O20260313003",
+        "execution_no": "E20260313003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-19 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F107",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301501",
+          "item_name": "静脉采血",
+          "amount": "5.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-13 08:25:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260313003",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301501",
+            "order_content": "静脉采血，按次",
+            "order_time": "2026-03-13 08:10:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313003",
+            "order_no": "O20260313002",
+            "exec_time": "2026-03-16 07:50:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "配套项目各归各的医嘱，不合并成一条",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "血常规等检验项目（按次）· 检验科执行 + 采血配套"
+      }
+    }
+  ]
+}

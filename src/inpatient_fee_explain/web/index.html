@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>住院费用解释系统</title>
+<!--
+  令牌真源：design-system/default/tokens.css
+  相对本文件 ../../../ 层。本地直开（file://）与常驻服务（挂到 /design-system）
+  两条路径都指向同一份令牌文件，不复制第二份，界面里除 0 / 1px / 100% 外不出现裸值。
+-->
+<link rel="stylesheet" href="../../../design-system/default/tokens.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<!--
+  data-view  ：ready / loading / empty / error —— 四个区域共用同一档状态
+  data-empty ：idle（未查询）/ no-fees（取到住院但没有费用行）/ all-bound（全部绑定成功）
+  data-error ：datasource（数据源不可用）/ basis（依据不完整）
+  提交失败不走整页错态，走勾选区下方的 #submit-feedback（带错误码与处置提示）
+-->
+<body data-view="empty" data-empty="idle" data-error="datasource">
+
+<!-- ===== 图标精灵：Lucide 风格内联 SVG，不连 CDN，禁 emoji 当图标 ===== -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 0 1-2 2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14" rx="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" x2="3"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9 2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9-2.9"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+
+<a class="skip-link" href="#evidence-card">跳到依据卡</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span>
+    <span class="brand__text">
+      <span class="brand__name">住院费用解释系统</span>
+      <span class="brand__role" id="brand-role">住院收费处 · 收费员</span>
+    </span>
+  </div>
+
+  <form class="search" id="search-form" novalidate>
+    <div class="field field--prefixed" data-field>
+      <span class="field__prefix" id="admission-label">住院号</span>
+      <input id="admission-no" name="admission-no" class="field__input" type="text"
+             inputmode="numeric" autocomplete="off" placeholder="ZY + 6–12 位数字"
+             aria-labelledby="admission-label"
+             aria-describedby="admission-hint admission-error">
+      <span class="field__spinner" aria-hidden="true"><svg class="icon icon--spin"><use href="#i-loader"/></svg></span>
+      <p class="field__error" id="admission-error" hidden></p>
+    </div>
+    <div class="field field--inline">
+      <label class="field__label" for="role">岗位</label>
+      <select id="role" class="field__input field__input--select"></select>
+    </div>
+    <div class="field field--inline">
+      <label class="field__label" for="actor">操作人</label>
+      <input id="actor" class="field__input" type="text" placeholder="工号 / 姓名" value="">
+    </div>
+    <p class="field__hint visually-hidden" id="admission-hint">回车或点「查依据」开始归因</p>
+    <button class="btn btn--secondary" type="submit" id="btn-search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>查依据
+    </button>
+  </form>
+
+  <div class="topbar__right">
+    <p class="stream" id="stream-status">
+      <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>
+      <span id="stream-text">尚未发起归因</span>
+    </p>
+    <button class="btn btn--secondary drawer-toggle" type="button" id="drawer-toggle"
+            aria-expanded="false" aria-controls="drawer">
+      <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>解释单
+    </button>
+    <div class="viewswitch" role="group" aria-label="界面状态预览">
+      <span class="viewswitch__label">状态预览</span>
+      <button class="viewswitch__btn" type="button" data-view-btn="ready">满数据</button>
+      <button class="viewswitch__btn" type="button" data-view-btn="loading">加载中</button>
+      <button class="viewswitch__btn is-active" type="button" data-view-btn="empty">空态</button>
+      <button class="viewswitch__btn" type="button" data-view-btn="error">错态</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <!-- ===================== 左侧：待解释费用队列（配角） ===================== -->
+  <section class="panel panel--queue" aria-labelledby="queue-title">
+    <header class="panel__head">
+      <h2 class="panel__title" id="queue-title">
+        <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>待解释费用队列
+      </h2>
+      <span class="chip chip--muted"><span class="tabular" id="queue-count">0</span> 笔</span>
+    </header>
+
+    <div class="panel__body">
+      <!-- 满数据 -->
+      <div class="view" data-when="ready">
+        <div class="table-scroll">
+          <table class="fee-table">
+            <caption class="visually-hidden">本次住院的费用行与当前归因状态</caption>
+            <colgroup>
+              <col class="col-item-col">
+              <col class="col-amount-col">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="col-item">项目 · 状态</th>
+                <th scope="col" class="num col-amount">金额</th>
+              </tr>
+            </thead>
+            <tbody id="fee-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 加载态：骨架行 -->
+      <div class="view" data-when="loading" aria-busy="true" aria-live="polite">
+        <div class="skeleton-table" role="status" aria-label="正在载入费用行">
+          <div class="skeleton-row"><span class="skeleton skeleton--time"></span><span class="skeleton skeleton--item"></span><span class="skeleton skeleton--amount"></span><span class="skeleton skeleton--state"></span></div>
+          <div class="skeleton-row"><span class="skeleton skeleton--time"></span><span class="skeleton skeleton--item"></span><span class="skeleton skeleton--amount"></span><span class="skeleton skeleton--state"></span></div>
+          <div class="skeleton-row"><span class="skeleton skeleton--time"></span><span class="skeleton skeleton--item"></span><span class="skeleton skeleton--amount"></span><span class="skeleton skeleton--state"></span></div>
+          <div class="skeleton-row"><span class="skeleton skeleton--time"></span><span class="skeleton skeleton--item"></span><span class="skeleton skeleton--amount"></span><span class="skeleton skeleton--state"></span></div>
+          <div class="skeleton-row"><span class="skeleton skeleton--time"></span><span class="skeleton skeleton--item"></span><span class="skeleton skeleton--amount"></span><span class="skeleton skeleton--state"></span></div>
+        </div>
+        <p class="state__hint" id="queue-loading-hint">正在从 HIS 取数并建立索引…</p>
+      </div>
+
+      <!-- 空态 ①：未查询 -->
+      <div class="view" data-when="empty">
+        <div class="state state--empty" data-empty-when="idle">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <p class="state__title">还没有查过任何一次住院</p>
+          <p class="state__desc">在上方输入住院号点「查依据」，这里会列出这次住院的每一笔费用。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="focus-admission">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>输入住院号
+            </button>
+          </div>
+        </div>
+
+        <!-- 空态 ②：查到了这次住院，但一条费用行都没有 -->
+        <div class="state state--empty" data-empty-when="no-fees">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-inbox"/></svg></span>
+          <p class="state__title">这次住院没有取到费用行</p>
+          <p class="state__desc">HIS 侧这次住院名下没有费用明细，或取数时间窗没覆盖到。请先确认住院号，再重新拉取。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重新拉取
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="focus-admission">换一笔住院号</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 错态 ①：数据源不可用（不出结论，也不用旧缓存冒充） -->
+      <div class="view" data-when="error">
+        <div class="state state--error" data-error-when="datasource">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+          <p class="state__title" id="queue-error-title">数据源不可用，本次没有出结论</p>
+          <p class="state__desc"><span class="code" id="queue-error-code">DATA_SOURCE_UNAVAILABLE</span><span id="queue-error-desc">：HIS 只读视图连接失败。没有用旧缓存冒充新数据。</span></p>
+          <p class="state__next" id="queue-error-next">处置：先跑 doctor 自检确认凭据位与列名指纹，再重试。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重试
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="show-doctor">查看自检指引</button>
+          </div>
+        </div>
+
+        <!-- 错态 ②：依据不完整（取到了费用行，但依据拼不出来） -->
+        <div class="state state--error" data-error-when="basis">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+          <p class="state__title" id="queue-basis-title">依据不完整，本次不出具解释</p>
+          <p class="state__desc"><span class="code" id="queue-basis-code">BASIS_INCOMPLETE</span><span id="queue-basis-desc">：这次住院的费用行缺少可核对的医嘱或执行记录。</span></p>
+          <p class="state__next" id="queue-basis-next">处置：带错误码找信息科核对取数范围；缺依据的单子不会出具，也不会提交退费。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重新拉取
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="show-doctor">查看自检指引</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 中间：依据卡（主角） ===================== -->
+  <section class="stage" aria-labelledby="stage-title">
+    <h1 class="stage__title" id="stage-title">当前费用的归因依据</h1>
+    <p class="stage__sub">按「对应医嘱 → 执行记录 → 病历片段 → 归因结论」四段给出，每段都带 HIS 行号出处</p>
+
+    <!-- 五步进度：事件到达即刷新；进度条与步骤清单同源 -->
+    <div class="steps__meter" id="step-meter" role="progressbar"
+         aria-label="五步归因进度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+      <span class="steps__meter-fill" id="step-meter-fill"></span>
+    </div>
+    <ol class="steps" id="step-progress" aria-label="五步归因进度"></ol>
+
+    <!-- 满数据 -->
+    <article class="view" data-when="ready" id="evidence-card">
+      <div class="evidence-card">
+        <header class="evidence-card__head">
+          <div class="evidence-card__heading">
+            <h2 class="evidence-card__item-name" data-slot="item-name">—</h2>
+            <p class="evidence-card__meta">
+              <span class="chip chip--muted">项目码 <span class="tabular" data-slot="item-code">—</span></span>
+              <span class="chip chip--muted" data-slot="charge-type">计费方式 —</span>
+              <span class="chip chip--muted" data-slot="cross-day" hidden>跨自然日执行</span>
+              <span class="badge badge--warning" data-slot="status-badge">—</span>
+            </p>
+          </div>
+          <div class="evidence-card__amount">
+            <p class="evidence-card__amount-label">本次费用金额</p>
+            <p class="evidence-card__amount-value num" data-slot="amount">—</p>
+            <a class="rowref" href="#source-dialog" data-slot="ref-fee" data-rowref="">
+              <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><span data-slot="ref-fee-text">费用明细</span>
+            </a>
+          </div>
+        </header>
+
+        <ol class="evidence-list">
+          <li class="evidence-item">
+            <div class="evidence-item__head">
+              <span class="evidence-item__no">1</span>
+              <h3 class="evidence-item__title"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>对应医嘱</h3>
+              <a class="rowref" href="#source-dialog" data-slot="ref-order" data-rowref="">
+                <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><span data-slot="ref-order-text">医嘱</span>
+              </a>
+            </div>
+            <dl class="evidence-item__facts">
+              <div><dt>医嘱内容</dt><dd data-slot="order-text">—</dd></div>
+              <div><dt>医嘱号</dt><dd class="tabular" data-slot="order-no">—</dd></div>
+              <div><dt>开立医师</dt><dd data-slot="order-doctor">—</dd></div>
+              <div><dt>命中层</dt><dd data-slot="matched-layers">—</dd></div>
+            </dl>
+            <p class="evidence-item__basis" data-slot="order-basis">—</p>
+          </li>
+
+          <li class="evidence-item">
+            <div class="evidence-item__head">
+              <span class="evidence-item__no">2</span>
+              <h3 class="evidence-item__title"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>执行记录</h3>
+              <a class="rowref" href="#source-dialog" data-slot="ref-exec" data-rowref="">
+                <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><span data-slot="ref-exec-text">护理执行</span>
+              </a>
+            </div>
+            <dl class="evidence-item__facts">
+              <div><dt>执行时间</dt><dd class="tabular" data-slot="exec-time">—</dd></div>
+              <div><dt>执行人</dt><dd data-slot="exec-nurse">—</dd></div>
+              <div><dt>执行科室</dt><dd data-slot="exec-dept">—</dd></div>
+              <div><dt>执行记录号</dt><dd class="tabular" data-slot="exec-no">—</dd></div>
+            </dl>
+            <p class="evidence-item__basis" data-slot="exec-basis">—</p>
+          </li>
+
+          <li class="evidence-item">
+            <div class="evidence-item__head">
+              <span class="evidence-item__no">3</span>
+              <h3 class="evidence-item__title"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg>病历片段</h3>
+              <a class="rowref" href="#source-dialog" data-slot="ref-note" data-rowref="">
+                <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><span data-slot="ref-note-text">病历文书</span>
+              </a>
+            </div>
+            <blockquote class="evidence-item__quote" data-slot="note-text">—</blockquote>
+            <p class="evidence-item__basis" data-slot="note-basis">—</p>
+          </li>
+
+          <li class="evidence-item evidence-item--verdict">
+            <div class="evidence-item__head">
+              <span class="evidence-item__no">4</span>
+              <h3 class="evidence-item__title"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg>归因结论</h3>
+              <a class="rowref" href="#source-dialog" data-slot="ref-rule" data-rowref="">
+                <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><span data-slot="ref-rule-text">判定依据</span>
+              </a>
+              <span class="badge badge--warning" data-slot="verdict-badge">—</span>
+            </div>
+            <p class="evidence-item__conclusion" data-slot="conclusion">—</p>
+            <p class="evidence-item__basis" data-slot="verdict-basis">—</p>
+          </li>
+        </ol>
+
+        <!-- 候选清单 / 拒判理由：歧义与拒判时出现，不自动取第一条 -->
+        <div class="card-extra" id="card-extra" hidden>
+          <h3 class="card-extra__title" id="card-extra-title">—</h3>
+          <ul class="card-extra__list" id="card-extra-list"></ul>
+        </div>
+      </div>
+
+      <!-- 本次住院整体判定（R2 / R3 / R4 不挂单笔费用行） -->
+      <section class="overall" id="overall" aria-labelledby="overall-title">
+        <h2 class="overall__title" id="overall-title">本次住院整体判定</h2>
+        <ul class="overall__list" id="overall-rules"></ul>
+      </section>
+    </article>
+
+    <!-- 加载态 -->
+    <article class="view" data-when="loading" aria-busy="true" aria-live="polite">
+      <div class="evidence-card evidence-card--skeleton">
+        <div class="skeleton-block"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+        <div class="skeleton-block"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line"></span></div>
+        <div class="skeleton-block"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+        <div class="skeleton-block"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+      </div>
+      <p class="state__hint">正在跑五步归因：绑定 → 执行匹配 → 片段召回 → 勾稽内涵 → 退费建议…</p>
+    </article>
+
+    <!-- 空态 ①：未查询 -->
+    <article class="view" data-when="empty">
+      <div class="state state--empty state--tall" data-empty-when="idle">
+        <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"/></svg></span>
+        <p class="state__title">还没有选中一笔费用</p>
+        <p class="state__desc">先在上方输入住院号查依据，再在左侧队列点一行；这里会给出对应医嘱、执行时间、执行人与病历片段四项依据。</p>
+        <div class="state__actions">
+          <button class="btn btn--secondary" type="button" data-action="focus-admission">输入住院号</button>
+        </div>
+      </div>
+
+      <!-- 空态 ②：这次住院没有费用行 -->
+      <div class="state state--empty state--tall" data-empty-when="no-fees">
+        <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-inbox"/></svg></span>
+        <p class="state__title">这次住院没有费用行可解释</p>
+        <p class="state__desc">没有费用行就没有依据卡。请确认住院号是否正确、该次住院是否已产生费用明细。</p>
+        <div class="state__actions">
+          <button class="btn btn--secondary" type="button" data-action="refetch">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重新拉取
+          </button>
+          <button class="btn btn--ghost" type="button" data-action="focus-admission">换一笔住院号</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 错态 ①：数据源不可用 -->
+    <article class="view" data-when="error">
+      <div class="state state--error state--tall" data-error-when="datasource">
+        <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+        <p class="state__title" id="stage-error-title">本次没有出结论</p>
+        <p class="state__desc"><span class="code" id="stage-error-code">DATA_SOURCE_UNAVAILABLE</span><span id="stage-error-desc">：系统不会用旧缓存冒充新数据，请先联系信息科处理。</span></p>
+        <p class="state__next" id="stage-error-next">处置：先跑 doctor 自检确认凭据位与列名指纹，再重试。</p>
+        <div class="state__actions">
+          <button class="btn btn--secondary" type="button" data-action="refetch">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重试
+          </button>
+          <button class="btn btn--ghost" type="button" data-action="show-doctor">查看自检指引</button>
+        </div>
+      </div>
+
+      <!-- 错态 ②：依据不完整 -->
+      <div class="state state--error state--tall" data-error-when="basis">
+        <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+        <p class="state__title" id="stage-basis-title">依据不完整，本次不出具解释</p>
+        <p class="state__desc"><span class="code" id="stage-basis-code">BASIS_INCOMPLETE</span><span id="stage-basis-desc">：费用行缺少可核对的医嘱或执行记录。</span></p>
+        <p class="state__next" id="stage-basis-next">处置：带错误码找信息科核对取数范围；缺依据的单子不会出具，也不会提交退费。</p>
+        <div class="state__actions">
+          <button class="btn btn--secondary" type="button" data-action="refetch">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重新拉取
+          </button>
+          <button class="btn btn--ghost" type="button" data-action="show-doctor">查看自检指引</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== 右侧：解释单抽屉（配角，按需滑出） ===================== -->
+  <aside class="panel panel--drawer" id="drawer" aria-labelledby="drawer-title">
+    <header class="panel__head">
+      <h2 class="panel__title" id="drawer-title">
+        <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>住院费用解释单
+      </h2>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="关闭解释单预览" title="关闭">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="panel__body">
+      <!-- 满数据 -->
+      <div class="view" data-when="ready">
+        <div class="sheet" id="sheet-host">
+          <p class="sheet__title">住院费用解释单</p>
+          <p class="sheet__sub" data-slot="sheet-sub">—</p>
+          <table class="sheet__table">
+            <tbody>
+              <tr><th scope="row">项目名称</th><td data-slot="sheet-item">—</td></tr>
+              <tr><th scope="row">金额</th><td class="num" data-slot="sheet-amount">—</td></tr>
+              <tr><th scope="row">发生时间</th><td class="tabular" data-slot="sheet-time">—</td></tr>
+              <tr><th scope="row">对应医嘱</th><td data-slot="sheet-order">—</td></tr>
+              <tr><th scope="row">执行记录</th><td data-slot="sheet-exec">—</td></tr>
+              <tr><th scope="row">病历片段</th><td data-slot="sheet-note">—</td></tr>
+              <tr><th scope="row">归集口径</th><td data-slot="sheet-category">—</td></tr>
+              <tr><th scope="row">归因结论</th><td data-slot="sheet-conclusion">—</td></tr>
+              <tr><th scope="row">退费建议</th><td data-slot="sheet-suggestion">—</td></tr>
+            </tbody>
+          </table>
+          <p class="sheet__sign">收费员签字：____________　　日期：____________</p>
+        </div>
+        <div class="drawer__actions">
+          <button class="btn btn--secondary" type="button" id="btn-print">
+            <svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>打印
+          </button>
+          <button class="btn btn--secondary" type="button" id="btn-export">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>导出（已掩码）
+          </button>
+        </div>
+        <div class="field field--inline drawer__dept">
+          <label class="field__label" for="export-dept">导出科室</label>
+          <input id="export-dept" class="field__input" type="text" placeholder="如 住院收费处">
+        </div>
+      </div>
+
+      <!-- 加载态 -->
+      <div class="view" data-when="loading" aria-busy="true" aria-live="polite">
+        <div class="sheet sheet--skeleton">
+          <span class="skeleton skeleton--title"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+        </div>
+        <p class="state__hint">正在拼装解释单…</p>
+      </div>
+
+      <!-- 空态 ①：未查询 -->
+      <div class="view" data-when="empty">
+        <div class="state state--empty" data-empty-when="idle">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+          <p class="state__title">解释单还没有内容</p>
+          <p class="state__desc">先查一笔住院，再选一笔费用；这里按「一句话对一个字段」拼出可交给家属的说明。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="focus-admission">输入住院号</button>
+          </div>
+        </div>
+
+        <!-- 空态 ②：这次住院没有费用行 -->
+        <div class="state state--empty" data-empty-when="no-fees">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-inbox"/></svg></span>
+          <p class="state__title">没有费用行，出不了解释单</p>
+          <p class="state__desc">解释单一笔费用一行；这次住院没有取到费用行，系统不会出具空单据。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重新拉取
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 错态 ①：数据源不可用 -->
+      <div class="view" data-when="error">
+        <div class="state state--error" data-error-when="datasource">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+          <p class="state__title">数据源不可用，不出具解释单</p>
+          <p class="state__desc"><span class="code">DATA_SOURCE_UNAVAILABLE</span>：HIS 取数失败，系统不会用旧缓存拼一张看似正常的单据。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重试
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="show-doctor">查看自检指引</button>
+          </div>
+        </div>
+
+        <!-- 错态 ②：依据不完整 -->
+        <div class="state state--error" data-error-when="basis">
+          <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-file-text"/></svg></span>
+          <p class="state__title">解释单拼装失败</p>
+          <p class="state__desc"><span class="code">SCHEMA_ERROR</span>：必填字段缺失，系统不会出具缺项单据。请检查该费用行是否有对应医嘱与执行记录。</p>
+          <div class="state__actions">
+            <button class="btn btn--secondary" type="button" data-action="refetch">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重试拼装
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===================== 底部：勾选区（唯一 primary 在这里） ===================== -->
+<footer class="selection" aria-labelledby="selection-title">
+  <div class="selection__head">
+    <h2 class="selection__title" id="selection-title">需退费条目勾选</h2>
+    <p class="selection__summary">
+      已选 <b class="tabular" id="selected-count">0</b> 笔，合计 <b class="num" id="selected-amount">¥0.00</b>
+    </p>
+  </div>
+
+  <ul class="selection__list" id="selection-list"></ul>
+
+  <!-- 空态 ③：全部绑定成功 —— 没有任何建议退费的条目（清单仍可人工逐条勾选） -->
+  <div class="state state--empty state--inline" id="selection-all-bound" data-empty-when="all-bound">
+    <span class="state__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg></span>
+    <p class="state__title">这次住院每一笔费用都绑定上了依据，没有建议退费的条目</p>
+    <p class="state__desc">不需要退费时不用勾任何条目；家属要一份说明，直接开解释单即可。仍认为某笔该退，可在下方逐条勾选后提交。</p>
+    <div class="state__actions">
+      <button class="btn btn--secondary" type="button" data-action="open-drawer">
+        <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>打开解释单
+      </button>
+      <button class="btn btn--ghost" type="button" data-action="focus-queue">回到队列</button>
+    </div>
+  </div>
+
+  <!-- 提交反馈：成功带回收执号；失败带错误码与处置提示；待办队列标红 -->
+  <div class="feedback" id="submit-feedback" hidden>
+    <div class="feedback__item feedback__item--success" id="submit-success" role="status" hidden>
+      <span class="feedback__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <div class="feedback__body">
+        <p class="feedback__title">退费申请已提交</p>
+        <p class="feedback__desc">回执号 <b class="tabular" id="submit-receipt">—</b><span id="submit-duplicate"></span></p>
+        <p class="feedback__next" id="submit-success-next">HIS 退费审批流已收到这张单；重复点击不会产生第二张单。</p>
+      </div>
+    </div>
+
+    <div class="feedback__item feedback__item--error" id="submit-error" role="alert" hidden>
+      <span class="feedback__icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+      <div class="feedback__body">
+        <p class="feedback__title" id="submit-error-title">退费申请没有送出去</p>
+        <p class="feedback__desc"><span class="code" id="submit-error-code">—</span><span id="submit-error-desc"></span></p>
+        <p class="feedback__next" id="submit-error-next"></p>
+      </div>
+      <div class="feedback__actions">
+        <button class="btn btn--secondary" type="button" data-action="retry-submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>重试提交
+        </button>
+        <button class="btn btn--ghost" type="button" data-action="dismiss-feedback">知道了</button>
+      </div>
+    </div>
+
+    <!-- pending_writeback 待办队列：没送出去的单子落在这里，error 级标红 -->
+    <ul class="pending" id="pending-list" aria-label="待办队列"></ul>
+  </div>
+
+  <div class="selection__actions">
+    <div class="field field--inline" data-field>
+      <label class="field__label" for="refund-reason">退费理由</label>
+      <input id="refund-reason" class="field__input" type="text" placeholder="如 重复收费">
+    </div>
+    <div class="field field--inline" data-field>
+      <label class="field__label" for="approver">组长授权</label>
+      <input id="approver" class="field__input" type="text" placeholder="工号 / 姓名">
+      <span class="field__spinner" aria-hidden="true"><svg class="icon icon--spin"><use href="#i-loader"/></svg></span>
+    </div>
+    <button class="btn btn--primary" type="button" id="submit-refund">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>提交退费申请
+    </button>
+  </div>
+
+  <p class="readonly-note" id="readonly-note">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    窄屏只读查看：依据与解释单可看可导出，提交退费请在宽屏（1440 / 1024 / 768）上操作。
+  </p>
+</footer>
+
+<!-- ===================== 出处与自检对话框 ===================== -->
+<dialog class="dialog" id="source-dialog" aria-labelledby="source-dialog-title">
+  <h2 class="dialog__title" id="source-dialog-title">HIS 出处</h2>
+  <p class="dialog__ref" id="source-dialog-ref">—</p>
+  <dl class="dialog__facts" id="source-dialog-facts"></dl>
+  <p class="dialog__hint">本机不直连 HIS 原文视图：按上面的「表名!行号」在 HIS 收费明细 / 医嘱 / 护理执行 / 病历文书中定位到同一行。</p>
+  <form method="dialog">
+    <button class="btn btn--secondary" type="submit">关闭</button>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="doctor-dialog" aria-labelledby="doctor-dialog-title">
+  <h2 class="dialog__title" id="doctor-dialog-title">环境与数据源自检</h2>
+  <ul class="dialog__list" id="doctor-dialog-list"></ul>
+  <form method="dialog">
+    <button class="btn btn--secondary" type="submit">关闭</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+  <span class="toast__text" id="toast-text"></span>
+</div>
+
+<!-- ===================== 模板：界面按真实数据克隆 ===================== -->
+<template id="tpl-fee-row">
+  <tr class="fee-row" tabindex="0">
+    <td class="col-item">
+      <span class="fee-row__name" data-slot="name"></span>
+      <span class="fee-row__meta">
+        <span class="badge badge--success" data-slot="badge">可解释</span>
+        <span class="fee-row__time tabular" data-slot="time"></span>
+      </span>
+      <span class="fee-row__code tabular" data-slot="code"></span>
+    </td>
+    <td class="num col-amount" data-slot="amount"></td>
+  </tr>
+</template>
+
+<template id="tpl-selection-item">
+  <li class="selection__item">
+    <label class="checkbox">
+      <input type="checkbox" data-slot="box">
+      <span class="checkbox__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+      <span class="checkbox__text">
+        <span data-slot="text"></span>
+        <span class="num" data-slot="amount"></span>
+        <span class="chip chip--muted" data-slot="ref"></span>
+        <span class="chip chip--muted" data-slot="why" hidden></span>
+      </span>
+    </label>
+  </li>
+</template>
+
+<template id="tpl-step">
+  <li class="steps__item">
+    <span class="steps__dot" aria-hidden="true"></span>
+    <span class="steps__name" data-slot="name"></span>
+    <span class="steps__summary" data-slot="summary"></span>
+  </li>
+</template>
+
+<template id="tpl-rule">
+  <li class="overall__item">
+    <span class="badge badge--warning" data-slot="badge">—</span>
+    <span class="overall__id tabular" data-slot="rule-id"></span>
+    <span class="overall__text" data-slot="text"></span>
+  </li>
+</template>
+
+<template id="tpl-pending">
+  <li class="pending__item">
+    <span class="pending__icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+    <span class="pending__body">
+      <span class="pending__title">待办 <b class="tabular" data-slot="id"></b>：<span data-slot="reason"></span></span>
+      <span class="pending__meta">
+        <span class="chip chip--muted"><span class="tabular" data-slot="items"></span> 笔</span>
+        <span class="chip chip--muted num" data-slot="amount"></span>
+        <span class="chip chip--muted">已尝试 <span class="tabular" data-slot="attempts"></span> 次</span>
+        <span class="chip chip--muted tabular" data-slot="masked"></span>
+      </span>
+      <span class="pending__next" data-slot="next"></span>
+    </span>
+  </li>
+</template>
+
+<script src="./app.js"></script>
+</body>
+</html>

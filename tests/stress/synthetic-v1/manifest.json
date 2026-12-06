@@ -1,0 +1,550 @@
+{
+  "generator": "scripts/generate_dataset.py",
+  "version": "1.0.0",
+  "seed": 20260904,
+  "scale": 1,
+  "offline": true,
+  "admissions": 200,
+  "counts": {
+    "fee": 3564,
+    "order": 3411,
+    "execution": 3389,
+    "note": 501,
+    "registry": 200
+  },
+  "scheduled_shapes": {
+    "no_order": 40,
+    "cross_day": 28,
+    "ambiguous": 22,
+    "per_day_over": 18,
+    "empty_amount": 15,
+    "missing_item_name": 11,
+    "overlong_field": 10,
+    "rare_char": 8,
+    "void_order": 6,
+    "outside_stay": 6,
+    "empty_exec_time": 5,
+    "empty_note_content": 4,
+    "empty_charge_type": 4
+  },
+  "observed_shapes": {
+    "empty_amount": 15,
+    "missing_item_name": 11,
+    "overlong_item_name": 10,
+    "overlong_note_segment": 10,
+    "rare_char": 16,
+    "empty_charge_type": 4,
+    "no_order": 40,
+    "void_order": 6,
+    "empty_exec_time": 5,
+    "empty_note_content": 4,
+    "cross_day_executions": 265,
+    "ambiguous_candidate_fee_lines": 22,
+    "same_item_multi_order": 773,
+    "per_day_over_billing": 18
+  },
+  "batches": [
+    {
+      "batch": "batch_001",
+      "admissions": 20,
+      "rows": {
+        "fee": 337,
+        "order": 331,
+        "execution": 329,
+        "note": 50,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_002",
+      "admissions": 20,
+      "rows": {
+        "fee": 349,
+        "order": 336,
+        "execution": 334,
+        "note": 51,
+        "registry": 20
+      },
+      "shapes": [
+        "missing_optional_column",
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_003",
+      "admissions": 20,
+      "rows": {
+        "fee": 360,
+        "order": 343,
+        "execution": 341,
+        "note": 53,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_004",
+      "admissions": 20,
+      "rows": {
+        "fee": 372,
+        "order": 351,
+        "execution": 349,
+        "note": 49,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_005",
+      "admissions": 20,
+      "rows": {
+        "fee": 376,
+        "order": 352,
+        "execution": 349,
+        "note": 53,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_006",
+      "admissions": 20,
+      "rows": {
+        "fee": 352,
+        "order": 347,
+        "execution": 345,
+        "note": 52,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_007",
+      "admissions": 20,
+      "rows": {
+        "fee": 354,
+        "order": 343,
+        "execution": 341,
+        "note": 49,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_008",
+      "admissions": 20,
+      "rows": {
+        "fee": 352,
+        "order": 337,
+        "execution": 335,
+        "note": 46,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_009",
+      "admissions": 20,
+      "rows": {
+        "fee": 361,
+        "order": 343,
+        "execution": 340,
+        "note": 51,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    },
+    {
+      "batch": "batch_010",
+      "admissions": 20,
+      "rows": {
+        "fee": 351,
+        "order": 328,
+        "execution": 326,
+        "note": 47,
+        "registry": 20
+      },
+      "shapes": [
+        "repeated_header"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "bytes": 31741,
+      "sha256": "dcc2e01560f09bfd351cc299be4432fae3e402c57fac85142e062ecd9ffd5965",
+      "encoding": "gb18030",
+      "rows": 331,
+      "path": "csv/batch_001/医嘱.csv"
+    },
+    {
+      "bytes": 20945,
+      "sha256": "2b348b13b8297241365ba09923d456f23a847a89065226614d1c4654412a91ff",
+      "encoding": "gb18030",
+      "rows": 329,
+      "path": "csv/batch_001/护理执行.csv"
+    },
+    {
+      "bytes": 15107,
+      "sha256": "0634360c15f4834e081050e3b5d5d9ed394a3182e3a3a0238b4f0b842e360b8e",
+      "encoding": "gb18030",
+      "rows": 50,
+      "path": "csv/batch_001/病历文书.csv"
+    },
+    {
+      "bytes": 33133,
+      "sha256": "c4d306ec891a601b54ac81eb937d8c3a66274cb0abf67e1ba09b4d2d42d5a348",
+      "encoding": "utf-8",
+      "rows": 337,
+      "path": "csv/batch_001/费用明细.csv"
+    },
+    {
+      "bytes": 32239,
+      "sha256": "10475ceb60c2224c48b46bf40802705e90e909750bbf8c7e01627746344e7de6",
+      "encoding": "gb18030",
+      "rows": 336,
+      "path": "csv/batch_002/医嘱.csv"
+    },
+    {
+      "bytes": 21260,
+      "sha256": "9210574fbfd67ed3dd7e12ccd2b6546a7664458ea2690cbdb9eefda579ccd8e2",
+      "encoding": "gb18030",
+      "rows": 334,
+      "path": "csv/batch_002/护理执行.csv"
+    },
+    {
+      "bytes": 14907,
+      "sha256": "b9df033dee12b343d13a10d2fdf5387489e00d2d0fb2b0d1538ed246f0966336",
+      "encoding": "gb18030",
+      "rows": 51,
+      "path": "csv/batch_002/病历文书.csv"
+    },
+    {
+      "bytes": 34247,
+      "sha256": "ac60c41c16202a71747574390682f8f030c5283442d5e58c84dbb3983164c4a3",
+      "encoding": "utf-8",
+      "rows": 349,
+      "path": "csv/batch_002/费用明细.csv"
+    },
+    {
+      "bytes": 32937,
+      "sha256": "b2a4434d1634d1b82da6570c6cfd0a18d8580bbda8088b07af3ccfafe3bd4b6b",
+      "encoding": "gb18030",
+      "rows": 343,
+      "path": "csv/batch_003/医嘱.csv"
+    },
+    {
+      "bytes": 21709,
+      "sha256": "7d5401e5bdc5940facfb488367102aa2fea54dca8355aa27aeba7284deebd266",
+      "encoding": "gb18030",
+      "rows": 341,
+      "path": "csv/batch_003/护理执行.csv"
+    },
+    {
+      "bytes": 15469,
+      "sha256": "3c7a6ae33a2e58e7362f467607046171fd88a8116174f9a5a376ef9f63479fc1",
+      "encoding": "gb18030",
+      "rows": 53,
+      "path": "csv/batch_003/病历文书.csv"
+    },
+    {
+      "bytes": 35349,
+      "sha256": "7ae492ad1e1f8c42b210f12db4cd11e465b0810883815c0a3f3da5d145752f69",
+      "encoding": "utf-8",
+      "rows": 360,
+      "path": "csv/batch_003/费用明细.csv"
+    },
+    {
+      "bytes": 33701,
+      "sha256": "6e89f2ec125011c1ba884a3214072d0fda9dec91b2708498fd366204334fffc3",
+      "encoding": "gb18030",
+      "rows": 351,
+      "path": "csv/batch_004/医嘱.csv"
+    },
+    {
+      "bytes": 22190,
+      "sha256": "d0e6f86d6332fe9df29214955984d36ee97e1f583078d67cc1b1fce40c7081cc",
+      "encoding": "gb18030",
+      "rows": 349,
+      "path": "csv/batch_004/护理执行.csv"
+    },
+    {
+      "bytes": 14993,
+      "sha256": "fe9118ee9505770aaf7fda8959b6f03d4f68cf1dadaa329d8b7879836fe712fd",
+      "encoding": "gb18030",
+      "rows": 49,
+      "path": "csv/batch_004/病历文书.csv"
+    },
+    {
+      "bytes": 36447,
+      "sha256": "9d97a3aaca4e9d41f95efda003f45b3667fdbb588299b91aa18c80c83138cdd5",
+      "encoding": "utf-8",
+      "rows": 372,
+      "path": "csv/batch_004/费用明细.csv"
+    },
+    {
+      "bytes": 33753,
+      "sha256": "fea24dbd6c476370d995726c6b5ccc5129c26d44759e6508dfd5ad76c6bce15b",
+      "encoding": "gb18030",
+      "rows": 352,
+      "path": "csv/batch_005/医嘱.csv"
+    },
+    {
+      "bytes": 22209,
+      "sha256": "1ca93a3b93b89aaa790cf9ce0a0a5ab14a1bf1bbb20b67d3c1a769a5473a1259",
+      "encoding": "gb18030",
+      "rows": 349,
+      "path": "csv/batch_005/护理执行.csv"
+    },
+    {
+      "bytes": 15471,
+      "sha256": "023c5f456d79f3caa0352d004641a96746f7f33a1dad46f56d520780aedd04ee",
+      "encoding": "gb18030",
+      "rows": 53,
+      "path": "csv/batch_005/病历文书.csv"
+    },
+    {
+      "bytes": 36774,
+      "sha256": "41831417bafc98bbe9b27fc60eb493d626af5403431cef86b79e9cf6d4dbb9f3",
+      "encoding": "utf-8",
+      "rows": 376,
+      "path": "csv/batch_005/费用明细.csv"
+    },
+    {
+      "bytes": 33299,
+      "sha256": "df604b68d28a1e43494620155970eddb04a60ff9cce2baec262095a93b7a766c",
+      "encoding": "gb18030",
+      "rows": 347,
+      "path": "csv/batch_006/医嘱.csv"
+    },
+    {
+      "bytes": 21944,
+      "sha256": "19fd7f8a285b76937537c2a3ef7af8ce5ae0e8359cb491802878c78bdff8b2e6",
+      "encoding": "gb18030",
+      "rows": 345,
+      "path": "csv/batch_006/护理执行.csv"
+    },
+    {
+      "bytes": 15454,
+      "sha256": "55177de2cf2fbd658054fa1705d81b9d5b7798a6f189fb79228d387aaeb5019f",
+      "encoding": "gb18030",
+      "rows": 52,
+      "path": "csv/batch_006/病历文书.csv"
+    },
+    {
+      "bytes": 34555,
+      "sha256": "a66171679dccbb80bc9033689e3fe7ef67933d7e58d0fecf55b48f0ed851a2e6",
+      "encoding": "utf-8",
+      "rows": 352,
+      "path": "csv/batch_006/费用明细.csv"
+    },
+    {
+      "bytes": 32925,
+      "sha256": "85114e90d4de449d43666bdf5b278cc6ebc69f6b8c1236643e4e8b98c555a233",
+      "encoding": "gb18030",
+      "rows": 343,
+      "path": "csv/batch_007/医嘱.csv"
+    },
+    {
+      "bytes": 21727,
+      "sha256": "aa570aa40780c1b2e192cf740df5914b867a2fd73f0bc2df47327e20dc08b636",
+      "encoding": "gb18030",
+      "rows": 341,
+      "path": "csv/batch_007/护理执行.csv"
+    },
+    {
+      "bytes": 14968,
+      "sha256": "d5af781244e5dcc339e59705a6945ae208716bbaaeb237a5173dce48efbbf846",
+      "encoding": "gb18030",
+      "rows": 49,
+      "path": "csv/batch_007/病历文书.csv"
+    },
+    {
+      "bytes": 34731,
+      "sha256": "8edca5abf80073a185ef14792d43eca651263a3caf0ccd2c932f1e41995afa0d",
+      "encoding": "utf-8",
+      "rows": 354,
+      "path": "csv/batch_007/费用明细.csv"
+    },
+    {
+      "bytes": 32331,
+      "sha256": "50a3bf5d173400bac9347808506a0d42976f8d1f00cc78f580f1aec4937473c9",
+      "encoding": "gb18030",
+      "rows": 337,
+      "path": "csv/batch_008/医嘱.csv"
+    },
+    {
+      "bytes": 21306,
+      "sha256": "3080e8dc56378727500e6d2528293e7bfd2e1a4c2928e34d7924f3bdefa7a9ca",
+      "encoding": "gb18030",
+      "rows": 335,
+      "path": "csv/batch_008/护理执行.csv"
+    },
+    {
+      "bytes": 14632,
+      "sha256": "7372df4b6d5c9ca5f5a2aa31a998719f8ea8c9f881773c0d0b8b8de448a6b120",
+      "encoding": "gb18030",
+      "rows": 46,
+      "path": "csv/batch_008/病历文书.csv"
+    },
+    {
+      "bytes": 34546,
+      "sha256": "b4a0555546f759935771413d85ccf9b3bf335c73a8bc1867b39e5180ec04d645",
+      "encoding": "utf-8",
+      "rows": 352,
+      "path": "csv/batch_008/费用明细.csv"
+    },
+    {
+      "bytes": 32903,
+      "sha256": "794623649b654c23f7ba90f4bc008c97356f9422798d8ead40c60c6b32cda8ec",
+      "encoding": "gb18030",
+      "rows": 343,
+      "path": "csv/batch_009/医嘱.csv"
+    },
+    {
+      "bytes": 21633,
+      "sha256": "6ff2c84d2070d91367ee7823c9644863703e6c1ecdd787677f22da839559ef30",
+      "encoding": "gb18030",
+      "rows": 340,
+      "path": "csv/batch_009/护理执行.csv"
+    },
+    {
+      "bytes": 15242,
+      "sha256": "13650bd79d9a8c38b9c43f4d075a8cc3040e07dce2b0a5365bc1bea5c7445898",
+      "encoding": "gb18030",
+      "rows": 51,
+      "path": "csv/batch_009/病历文书.csv"
+    },
+    {
+      "bytes": 35377,
+      "sha256": "966dd848f8e240a471d5f015454210ed1e6ad7be7f5824c9b2685fbda76fc7e3",
+      "encoding": "utf-8",
+      "rows": 361,
+      "path": "csv/batch_009/费用明细.csv"
+    },
+    {
+      "bytes": 31459,
+      "sha256": "88d4b06028f06017eac1714665ef1d1cc27b51ad9c9fbb30066f1f70a9bfadcc",
+      "encoding": "gb18030",
+      "rows": 328,
+      "path": "csv/batch_010/医嘱.csv"
+    },
+    {
+      "bytes": 20736,
+      "sha256": "30e1ccb06e50954abd2306758e37c54b63a0b93394b35a8ec3b084991bb67606",
+      "encoding": "gb18030",
+      "rows": 326,
+      "path": "csv/batch_010/护理执行.csv"
+    },
+    {
+      "bytes": 14779,
+      "sha256": "4cfd3e1822ffefe0de9b08f0df59e25a90985b8e89e27a4216512073c708f076",
+      "encoding": "gb18030",
+      "rows": 47,
+      "path": "csv/batch_010/病历文书.csv"
+    },
+    {
+      "bytes": 34434,
+      "sha256": "e1b33350a85a589a94c3c31529756df0a478d132aa065b03fd427844fd2e2300",
+      "encoding": "utf-8",
+      "rows": 351,
+      "path": "csv/batch_010/费用明细.csv"
+    },
+    {
+      "bytes": 15977,
+      "sha256": "80465256d3c178410c7d9d8187394f375dcb5427e37f4a0f4f32ac5503e06b78",
+      "encoding": "utf-8",
+      "rows": 200,
+      "path": "registry/住院登记.csv"
+    },
+    {
+      "bytes": 54204,
+      "sha256": "27f315f5a68234f7e5e5720bfd4c24b81192f6824257a7c7128aaba6ae831eb6",
+      "encoding": "xlsx",
+      "rows": 1047,
+      "path": "xlsx/batch_001.xlsx"
+    },
+    {
+      "bytes": 55172,
+      "sha256": "8447148e873f31600b06e4812733ee9af5bda59796d0579c7ba24a0e4508db90",
+      "encoding": "xlsx",
+      "rows": 1070,
+      "path": "xlsx/batch_002.xlsx"
+    },
+    {
+      "bytes": 56402,
+      "sha256": "67dc49350f30935f048bc591ba5cd45e54d5328efed2c34cdff448b846fd1cb7",
+      "encoding": "xlsx",
+      "rows": 1097,
+      "path": "xlsx/batch_003.xlsx"
+    },
+    {
+      "bytes": 57208,
+      "sha256": "05c7158692ed04615d704f262dc6a2a974a4f30ed7ebca0a54d8c2e92c1f95be",
+      "encoding": "xlsx",
+      "rows": 1121,
+      "path": "xlsx/batch_004.xlsx"
+    },
+    {
+      "bytes": 57449,
+      "sha256": "2c14bea97d75b7d3a2d5237dd47edf04012f9cea774ca2b34af9f474e350b1ce",
+      "encoding": "xlsx",
+      "rows": 1130,
+      "path": "xlsx/batch_005.xlsx"
+    },
+    {
+      "bytes": 56173,
+      "sha256": "c2d43eacc418b8f15046e068024f69b10b3f74279024b6885b134c1a71995064",
+      "encoding": "xlsx",
+      "rows": 1096,
+      "path": "xlsx/batch_006.xlsx"
+    },
+    {
+      "bytes": 55954,
+      "sha256": "5228e0ea31d75d9a0a6cec4d1d5d2efa7d2aa5ce61d048c4a48163bc0489d6b8",
+      "encoding": "xlsx",
+      "rows": 1087,
+      "path": "xlsx/batch_007.xlsx"
+    },
+    {
+      "bytes": 55146,
+      "sha256": "ce400a1c359886fe652fe48b6e2ec7f12fb4d9ef411c62394ec3c067f112d627",
+      "encoding": "xlsx",
+      "rows": 1070,
+      "path": "xlsx/batch_008.xlsx"
+    },
+    {
+      "bytes": 56131,
+      "sha256": "b7ed541298dc7b4aff2e374dcd06d6c96dd29467142393c8dbba09606ac19cb6",
+      "encoding": "xlsx",
+      "rows": 1095,
+      "path": "xlsx/batch_009.xlsx"
+    },
+    {
+      "bytes": 54618,
+      "sha256": "2b3db372f8b8961decc1ad444e3a0bf7d3d6bace1246e0ebc8de1929d7897e3e",
+      "encoding": "xlsx",
+      "rows": 1052,
+      "path": "xlsx/batch_010.xlsx"
+    }
+  ],
+  "dataset_sha256": "66a126b3700503af95a4c32f746c47aeddc11c83242a3fa72a8f95083bb3c133",
+  "note": "刻意不写生成时刻：写进去就没法逐字节复现。本语料只作压力集与演示，不得当作金标准（truth 在 tests/gold/）。"
+}

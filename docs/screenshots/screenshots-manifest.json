@@ -1,0 +1,68 @@
+{
+  "generated_by": "scripts/capture_screenshots.py",
+  "all_real_runs": true,
+  "count": 12,
+  "missing": [],
+  "screenshots": [
+    {
+      "file": "01-main-ready-1440.png",
+      "caption": "主屏满数据：费用队列 + 依据卡四项 + 五步进度（1440 档）",
+      "bytes": 307766
+    },
+    {
+      "file": "02-loading.png",
+      "caption": "加载态：骨架屏 + 五步进度条",
+      "bytes": 111102
+    },
+    {
+      "file": "03-empty-idle.png",
+      "caption": "空态：刚打开页面，未查询",
+      "bytes": 117705
+    },
+    {
+      "file": "04-error-datasource.png",
+      "caption": "错态：数据源不可用（真实降级，不出结论）",
+      "bytes": 177919
+    },
+    {
+      "file": "05-submit-success.png",
+      "caption": "提交成功：带 HIS 回执号",
+      "bytes": 204951
+    },
+    {
+      "file": "06-pending-red.png",
+      "caption": "提交失败：待办队列标红（pending_writeback）",
+      "bytes": 226678
+    },
+    {
+      "file": "07-width-1440.png",
+      "caption": "1440 档整页（无横向溢出）",
+      "bytes": 207370
+    },
+    {
+      "file": "07-width-1024.png",
+      "caption": "1024 档整页（无横向溢出）",
+      "bytes": 203669
+    },
+    {
+      "file": "07-width-768.png",
+      "caption": "768 档整页（检索行折行，无横向溢出）",
+      "bytes": 172996
+    },
+    {
+      "file": "07-width-390.png",
+      "caption": "390 档整页（只读查看，无横向溢出）",
+      "bytes": 100393
+    },
+    {
+      "file": "08-terminal-replay.png",
+      "caption": "真实终端会话：cli replay 的实际输出",
+      "bytes": 736155
+    },
+    {
+      "file": "09-explanation-sheet.png",
+      "caption": "《住院费用解释单》真实导出片段（掩码）",
+      "bytes": 447074
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-06",
+  "title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号",
+  "category": "bind_per_day_by_item_code",
+  "case_count": 5,
+  "cases": [
+    {
+      "case_id": "G1-P-031",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-06",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "费用行不带医嘱号，按住院号 + 项目码取唯一候选；医嘱前一日 21:00 开立，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260317001",
+        "execution_no": "E20260317001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-17 00:00:00+08:00",
+          "discharge_time": "2026-03-24 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F501",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-17 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260317001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-16 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260317001",
+            "order_no": "O20260317001",
+            "exec_time": "2026-03-17 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日监测项目同样提前开立",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号"
+      }
+    },
+    {
+      "case_id": "G1-P-032",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-06",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "次日监测，同一唯一候选医嘱，执行记录在费用当天",
+      "expected_binding": {
+        "order_no": "O20260317001",
+        "execution_no": "E20260317002",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-17 00:00:00+08:00",
+          "discharge_time": "2026-03-24 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F502",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-18 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260317001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-16 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260317002",
+            "order_no": "O20260317001",
+            "exec_time": "2026-03-18 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日监测每日一行",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号"
+      }
+    },
+    {
+      "case_id": "G1-P-033",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-06",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "心电监护项目码不同，医嘱号直连，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260317002",
+        "execution_no": "E20260317003",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-17 00:00:00+08:00",
+          "discharge_time": "2026-03-24 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F503",
+          "admission_no": "ZY20260315002",
+          "item_code": "0314002",
+          "item_name": "心电监护",
+          "amount": "15.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-18 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260317002",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260317002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0314002",
+            "order_content": "心电监护，按日",
+            "order_time": "2026-03-17 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260317003",
+            "order_no": "O20260317002",
+            "exec_time": "2026-03-18 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同族按日项目各自绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号"
+      }
+    },
+    {
+      "case_id": "G1-P-034",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-06",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "住院第 4 天监测，唯一候选医嘱，命中",
+      "expected_binding": {
+        "order_no": "O20260317001",
+        "execution_no": "E20260317004",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-17 00:00:00+08:00",
+          "discharge_time": "2026-03-24 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F504",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-20 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260317001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-16 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260317004",
+            "order_no": "O20260317001",
+            "exec_time": "2026-03-20 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "距开立 4 天仍在窗口内",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号"
+      }
+    },
+    {
+      "case_id": "G1-P-035",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-06",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "出院前一日监测，唯一候选医嘱，命中",
+      "expected_binding": {
+        "order_no": "O20260317001",
+        "execution_no": "E20260317005",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-17 00:00:00+08:00",
+          "discharge_time": "2026-03-24 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F505",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-23 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260317001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-16 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260317005",
+            "order_no": "O20260317001",
+            "exec_time": "2026-03-23 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "末日监测照常",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "生命体征监测 / 心电监护（按日）· 费用行不带医嘱号"
+      }
+    }
+  ]
+}

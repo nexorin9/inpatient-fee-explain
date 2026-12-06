@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "step": "空态 · 未查询",
+      "ok": true,
+      "file": "03-empty-idle.png"
+    },
+    {
+      "step": "加载态",
+      "ok": true,
+      "file": "02-loading.png"
+    },
+    {
+      "step": "主屏满数据",
+      "ok": true,
+      "rows": 10,
+      "file": "01-main-ready-1440.png"
+    },
+    {
+      "step": "提交成功反馈",
+      "ok": true,
+      "receipt": "HIS-TK-20260312000001",
+      "file": "05-submit-success.png"
+    },
+    {
+      "step": "1440 档不塌",
+      "ok": true,
+      "horizontal_overflow_px": 0,
+      "file": "07-width-1440.png"
+    },
+    {
+      "step": "1024 档不塌",
+      "ok": true,
+      "horizontal_overflow_px": 0,
+      "file": "07-width-1024.png"
+    },
+    {
+      "step": "768 档不塌",
+      "ok": true,
+      "horizontal_overflow_px": 0,
+      "file": "07-width-768.png"
+    },
+    {
+      "step": "390 档不塌",
+      "ok": true,
+      "horizontal_overflow_px": 0,
+      "file": "07-width-390.png"
+    },
+    {
+      "step": "错态 · 数据源不可用",
+      "ok": true,
+      "error_code": "DATA_SOURCE_UNAVAILABLE",
+      "file": "04-error-datasource.png"
+    },
+    {
+      "step": "提交失败 → 待办标红",
+      "ok": true,
+      "error_code": "AUTH_FAILED",
+      "pending_items": 1,
+      "toast_overlaps_submit_px": 0,
+      "file": "06-pending-red.png"
+    }
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "01-main-ready-1440.png",
+    "02-loading.png",
+    "03-empty-idle.png",
+    "04-error-datasource.png",
+    "05-submit-success.png",
+    "06-pending-red.png",
+    "07-width-1024.png",
+    "07-width-1440.png",
+    "07-width-390.png",
+    "07-width-768.png"
+  ]
+}

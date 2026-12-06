@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ sheet.title }}</title>
+<style>
+{#- 令牌层：渲染时由 design-system/default/tokens.css 解析注入。
+    |safe 是因为中文字体栈里带引号，HTML 转义会把 CSS 打断；
+    这段内容只来自本项目自己的令牌文件，不含任何用户输入。 -#}
+{{ tokens_css | safe }}
+
+/* ============================================================================
+ * 版面：屏幕上是一张「纸」，打印时是 A4 纵向单据。
+ * 规则：
+ *   1. 颜色 / 字号 / 间距 / 圆角一律走令牌，本文件不出现裸色值与 px 字号；
+ *   2. 表格是核查类单据的主界面：粘性表头、金额右对齐 + tabular-nums；
+ *   3. 打印版式：A4 纵向、隐藏交互控件、页眉页脚固定、表格跨页重复表头。
+ * ========================================================================== */
+.sheet-page {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-bg-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.sheet {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: var(--space-8);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+}
+
+/* ---- 抬头 ---------------------------------------------------------------- */
+.sheet__head {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-5);
+  border-bottom: 2px solid var(--color-primary);
+}
+.sheet__org { margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm); }
+.sheet__title { margin: var(--space-1) 0 0; font-size: var(--text-2xl); letter-spacing: .06em; }
+.sheet__no { margin: var(--space-2) 0 0; color: var(--color-text-tertiary); font-size: var(--text-xs); }
+
+/* ---- 区块 ---------------------------------------------------------------- */
+.sheet__block { margin-bottom: var(--space-6); }
+.sheet__block-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+}
+.sheet__block-note {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* ---- 表格 ---------------------------------------------------------------- */
+.sheet__table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.sheet__table th,
+.sheet__table td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+.sheet__table thead th {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sheet__table tbody tr:nth-child(even) { background: var(--color-bg-hover); }
+.sheet__table .label {
+  width: 7em;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sheet__table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet__table .ref { color: var(--color-info); font-size: var(--text-xs); white-space: nowrap; }
+.sheet__table .snippet { max-width: 32em; }
+
+/* ---- 结论徽标 ------------------------------------------------------------ */
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge--ok { color: var(--color-success); background: var(--color-success-subtle); border-color: var(--color-success); }
+.badge--flag { color: var(--color-danger); background: var(--color-danger-subtle); border-color: var(--color-danger); }
+.badge--unknown { color: var(--color-warning); background: var(--color-warning-subtle); border-color: var(--color-warning); }
+
+.notice {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+.notice--danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+}
+
+/* ---- 签字与脚注 ---------------------------------------------------------- */
+.sheet__sign {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.sheet__foot-note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+/* ---- 屏幕上的操作条（打印时隐藏） ---------------------------------------- */
+.toolbar {
+  max-width: 210mm;
+  margin: 0 auto var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+.btn {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-bg-hover); }
+.btn:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+.btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+/* ---- 打印时固定在页眉 / 页脚 -------------------------------------------- */
+.sheet__print-head,
+.sheet__print-foot { display: none; }
+
+/* ============================================================================
+ * 打印版式：A4 纵向、隐藏交互控件、页眉页脚固定
+ * ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 18mm 12mm 20mm;
+}
+
+@media print {
+  /* 打印时整体收一档：单笔费用的解释单一页装得下（A4 纵向） */
+  html { font-size: 87.5%; }
+  .sheet-page { background: var(--color-bg-surface); padding: 0; }
+  .toolbar { display: none !important; }
+  .no-print { display: none !important; }
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 8mm 0 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* 抬头里的机构名与固定页眉重复，打印时只留页眉那一行 */
+  .sheet__org { display: none; }
+  .sheet__head { margin-bottom: var(--space-4); }
+  .sheet__block { margin-bottom: var(--space-4); break-inside: avoid; }
+  .sheet__table th,
+  .sheet__table td { padding: var(--space-1) var(--space-2); }
+  .sheet__print-head,
+  .sheet__print-foot {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+  .sheet__print-head { top: 0; padding-bottom: 2mm; border-bottom: 1px solid var(--color-border); }
+  .sheet__print-foot { bottom: 0; padding-top: 2mm; border-top: 1px solid var(--color-border); }
+  .sheet__table thead { display: table-header-group; }
+  .sheet__table tr { break-inside: avoid; }
+  .sheet__sign { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body class="sheet-page">
+
+<div class="toolbar no-print">
+  <button class="btn btn--primary" type="button" data-action="print">打印 / 存为 PDF</button>
+</div>
+
+<div class="sheet__print-head">
+  {{ sheet.hospital }} · {{ sheet.dept }} · {{ sheet.title }} · 单据编号 {{ sheet.document_no }}
+</div>
+
+<main class="sheet" role="document">
+
+  <header class="sheet__head">
+    <p class="sheet__org">{{ sheet.hospital }}{% if sheet.dept %} · {{ sheet.dept }}{% endif %}</p>
+    <h1 class="sheet__title">{{ sheet.title }}</h1>
+    <p class="sheet__no">单据编号：{{ sheet.document_no }}</p>
+  </header>
+
+  {% if sheet.missing_fields %}
+  <p class="notice notice--danger">
+    <strong>必填项缺失：</strong>{{ sheet.missing_fields | join('、') }} —— 本单据尚未如实出具费用单据，补齐后重新出具。
+  </p>
+  {% endif %}
+
+  <table class="sheet__table">
+    <tbody>
+      <tr>
+        <th class="label" scope="row">住院号</th>
+        <td data-field="admission_no">{{ sheet.admission_no_masked }}</td>
+        <th class="label" scope="row">姓名</th>
+        <td data-field="patient_name">{% if sheet.patient_name_masked %}{{ sheet.patient_name_masked }}{% else %}未登记{% endif %}</td>
+      </tr>
+      <tr>
+        <th class="label" scope="row">科室</th>
+        <td data-field="dept">{{ sheet.dept }}</td>
+        <th class="label" scope="row">住院期间</th>
+        <td data-field="admission_period">{% if sheet.admission_period %}{{ sheet.admission_period }}{% else %}未登记{% endif %}</td>
+      </tr>
+      <tr>
+        <th class="label" scope="row">单据编号</th>
+        <td data-field="document_no">{{ sheet.document_no }}</td>
+        <th class="label" scope="row">出具时间</th>
+        <td data-field="issued_at">{{ sheet.issued_at }}</td>
+      </tr>
+      <tr>
+        <th class="label" scope="row">出具人</th>
+        <td data-field="issuer">{{ sheet.issuer }}</td>
+        <th class="label" scope="row">费用行数</th>
+        <td data-field="fee_count" class="num">{{ sheet.fee_count }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="sheet__block">
+    <h2 class="sheet__block-title">一、费用行</h2>
+    <p class="sheet__block-note">本次解释针对下表所列费用行；同一笔费用只解释一次。</p>
+    <table class="sheet__table" id="fee-table">
+      <thead>
+        <tr>
+          <th scope="col">序号</th>
+          <th scope="col">项目名称</th>
+          <th scope="col">项目编码</th>
+          <th scope="col">金额（元）</th>
+          <th scope="col">计费方式</th>
+          <th scope="col">发生时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sheet.fee_rows %}
+        <tr>
+          <td class="num">{{ loop.index }}</td>
+          <td data-field="item_name">{{ row.item_name }}{% if row.charge_type_inferred %}（计费方式按项目码目录推断）{% endif %}</td>
+          <td data-field="item_code">{{ row.item_code }}</td>
+          <td class="num" data-field="amount">{{ row.amount }}</td>
+          <td data-field="charge_type">{{ row.charge_type }}</td>
+          <td data-field="occurred_at">{{ row.occurred_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sheet__block">
+    <h2 class="sheet__block-title">二、依据与出处</h2>
+    <p class="sheet__block-note">对应医嘱 / 执行时间 / 执行人 / 病历片段 四项依据，另附医嘱号与执行记录号；每项均带 HIS 行号出处，可回原文逐条核对。</p>
+    <table class="sheet__table" id="evidence-table">
+      <thead>
+        <tr>
+          <th scope="col">依据项</th>
+          <th scope="col">内容</th>
+          <th scope="col">HIS 行号出处</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="label" scope="row">对应医嘱</th>
+          <td data-field="order">{{ sheet.evidence.order.value }}</td>
+          <td class="ref" data-field="order_ref">{{ sheet.evidence.order.source_row_ref }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">医嘱号</th>
+          <td data-field="order_no">{{ sheet.evidence.order.number }}</td>
+          <td class="ref">{{ sheet.evidence.order.source_row_ref }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">执行记录号</th>
+          <td data-field="execution_no">{{ sheet.evidence.execution.number }}</td>
+          <td class="ref">{{ sheet.evidence.execution.source_row_ref }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">执行时间</th>
+          <td data-field="exec_time">{{ sheet.evidence.exec_time.value }}</td>
+          <td class="ref">{{ sheet.evidence.exec_time.source_row_ref }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">执行人</th>
+          <td data-field="exec_nurse">{{ sheet.evidence.exec_nurse.value }}</td>
+          <td class="ref">{{ sheet.evidence.exec_nurse.source_row_ref }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">病历片段</th>
+          <td class="snippet" data-field="note">{% if sheet.evidence.note.value %}{{ sheet.evidence.note.value }}{% else %}未召回病历文书片段{% endif %}</td>
+          <td class="ref" data-field="note_ref">{{ sheet.evidence.note.source_row_ref }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sheet__block">
+    <h2 class="sheet__block-title">三、归集口径</h2>
+    <table class="sheet__table">
+      <tbody>
+        <tr>
+          <th class="label" scope="row">费用归集类别</th>
+          <td data-field="category">{{ sheet.category.label }}</td>
+        </tr>
+        <tr>
+          <th class="label" scope="row">口径依据</th>
+          <td data-field="category_basis">{{ sheet.category.basis }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sheet__block">
+    <h2 class="sheet__block-title">四、归因结论</h2>
+    {% if sheet.conclusion.kind == 'flag' %}
+      {% set conclusion_label = '疑点' %}
+      {% set conclusion_badge = 'badge--flag' %}
+    {% elif sheet.conclusion.kind == 'undecidable' %}
+      {% set conclusion_label = '不可判定' %}
+      {% set conclusion_badge = 'badge--unknown' %}
+    {% else %}
+      {% set conclusion_label = '可解释' %}
+      {% set conclusion_badge = 'badge--ok' %}
+    {% endif %}
+    <table class="sheet__table">
+      <tbody>
+        <tr>
+          <th class="label" scope="row">结论</th>
+          <td data-field="conclusion">
+            <span class="badge {{ conclusion_badge }}">{% if sheet.conclusion.marker %}{{ sheet.conclusion.marker }}{% else %}{{ conclusion_label }}{% endif %}</span>
+            {{ sheet.conclusion.text }}
+          </td>
+        </tr>
+        {% if sheet.conclusion.reason_code == 'ambiguous' %}
+        <tr>
+          <th class="label" scope="row">说明</th>
+          <td data-field="conclusion_reason">同一笔费用命中多条并列医嘱，需收费员人工指定后方可出具本单；系统不自动取第一条。</td>
+        </tr>
+        {% elif sheet.conclusion.reason_code == 'no_basis' %}
+        <tr>
+          <th class="label" scope="row">说明</th>
+          <td data-field="conclusion_reason">未能在本次住院范围内找到对应医嘱与执行记录，本单据不构成对该笔费用的认可或否定。</td>
+        </tr>
+        {% elif sheet.conclusion.reason_code == 'ok' %}
+        <tr>
+          <th class="label" scope="row">说明</th>
+          <td data-field="conclusion_reason">费用行与医嘱、执行记录可对应，勾稽与归集口径未见异常，本单据仅陈述依据，不含诊断与治疗建议。</td>
+        </tr>
+        {% endif %}
+        {% if sheet.conclusion.basis %}
+        <tr>
+          <th class="label" scope="row">判定依据</th>
+          <td data-field="conclusion_basis">{{ sheet.conclusion.basis | join('；') }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th class="label" scope="row">退费建议</th>
+          <td data-field="recommendation">
+            {{ sheet.conclusion.recommendation_label }}{% if sheet.conclusion.recommendation_amount %}，涉及金额 <span class="num">{{ sheet.conclusion.recommendation_amount }}</span> 元{% endif %}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="sheet__sign">
+    <span>收费员签字：____________</span>
+    <span>科室负责人复核：____________</span>
+    <span>日期：____________</span>
+  </div>
+
+  <p class="sheet__foot-note">
+    本单据仅陈述费用项目与依据出处，不含诊断与治疗建议；经收费员人工复核后生效。
+    依据《医疗保障基金使用监督管理条例》（国务院令第 735 号）第十五条、第十六条。
+    住院号与姓名已脱敏，明文不出本系统。
+  </p>
+
+</main>
+
+<div class="sheet__print-foot">
+  {{ sheet.hospital }}{% if sheet.dept %} · {{ sheet.dept }}{% endif %} · {{ sheet.title }} · 单据编号 {{ sheet.document_no }} · 出具时间 {{ sheet.issued_at }}
+</div>
+
+<script>
+  document.querySelectorAll('[data-action="print"]').forEach(function (el) {
+    el.addEventListener('click', function () { window.print(); });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inpatient-fee-explain"
+version = "0.1.0"
+description = "住院费用解释系统：HIS 住院费用明细的逐项回溯与解释工作台"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "click>=8.1",
+    "fastapi>=0.110",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "openpyxl>=3.1",
+    "oracledb>=2.2",
+    "pydantic>=2.5",
+    "rich>=13.0",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# 导出 PDF 与采集实测截图需要本机 Chromium（playwright install chromium）
+render = ["playwright>=1.40"]
+
+[project.scripts]
+fee-explain = "inpatient_fee_explain.cli:cli"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+"inpatient_fee_explain.web" = ["*.html", "*.css", "*.js"]
+"inpatient_fee_explain.index" = ["data/*.txt"]
+"inpatient_fee_explain.config" = ["*.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

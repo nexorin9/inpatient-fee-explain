@@ -1,0 +1,49 @@
+# ---- 凭据与本地环境 ----
+.env
+.env.local
+*.pem
+*.key
+
+# ---- 虚拟环境 ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- 依赖与构建产物 ----
+node_modules/
+target/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# ---- 运行时产物（不进仓库；样本数据在 tests/fixtures/）----
+data/
+logs/
+out/
+tmp/
+temp/
+.cache/
+
+# ---- Python 缓存与工具缓存 ----
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.idea/
+.vscode/
+
+# ---- 运营元数据（不属于产品内容）----
+score.json
+progress.txt
+
+# 注意：qrcode.jpg 与 tests/gold/ 是产品交付的一部分，**不得**排除。

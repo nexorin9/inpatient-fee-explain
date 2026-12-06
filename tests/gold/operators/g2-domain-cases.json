@@ -1,0 +1,615 @@
+{
+  "dataset": "G2-operators",
+  "title": "复用 domain/cases 官方案例集，人工映射到本产品算子口径",
+  "case_count": 18,
+  "cases": [
+    {
+      "case_id": "G2-FRAUD-001",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:分解住院",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.1 分解住院（条例第 38 条第 1 项）"
+      },
+      "reason": "属住院行为稽核（是否重复办理出入院），不是费用行归因问题；本系统不产出疑点，也不得误报",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "患者因同一疾病 2026-03-01 出院，2026-03-03 同院同病种再入院，两次住院均未达出院标准"
+        },
+        "out_of_scope_rule": "分解住院"
+      },
+      "annotation": {
+        "note": "官方案例原样复用；映射结论：不在本产品算子覆盖范围",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-001"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-002",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:分解住院（不构成）",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.1 第 1 项（以转科形式重新办理出入院手续的才视为分解住院）"
+      },
+      "reason": "官方口径明确：未重新办理出入院的转科不构成分解住院；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "患者转科治疗，科室从普外科转骨科，未重新办理出入院"
+        },
+        "out_of_scope_rule": "分解住院"
+      },
+      "annotation": {
+        "note": "官方口径里的「不构成」样本，最容易被告警算法误伤，须显式纳入负样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-002"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-003",
+      "dataset": "G2-operators",
+      "rule_id": "R3",
+      "category": "repeat_charge",
+      "expected_verdict": "flag",
+      "flag_kind": "violation",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.3 重复收费（条例第 38 条第 3 项）"
+      },
+      "reason": "已收取手术费，其内涵已包含术中常规器械，又单独收取「术中器械使用费」——矩阵覆盖到该组合，应产出重复收费疑点",
+      "is_negative": false,
+      "input": {
+        "fee_lines": [
+          {
+            "item_code": "0312004",
+            "item_name": "手术费（腹腔镜阑尾切除）",
+            "amount": "1800.00",
+            "occurred_at": "2026-03-24 13:00",
+            "category_14": "06"
+          },
+          {
+            "item_code": "0316005",
+            "item_name": "术中器械使用费",
+            "amount": "120.00",
+            "occurred_at": "2026-03-24 13:00",
+            "category_14": "08"
+          }
+        ],
+        "matrix": {
+          "0312004": [
+            "0316005"
+          ]
+        }
+      },
+      "annotation": {
+        "note": "官方重复收费样本；本产品只判定「矩阵覆盖且内涵包含」的组合，矩阵未覆盖一律不可判定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-003"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-004",
+      "dataset": "G2-operators",
+      "rule_id": "R2",
+      "category": "per_day_over_stay",
+      "expected_verdict": "flag",
+      "flag_kind": "violation",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.3 超标准收费：按日计费项目收费数量大于实际住院天数（条例第 38 条第 3 项）"
+      },
+      "reason": "按日计费的监护项目收了 12 天，实际住院 9 天——超计 3 天，应产出超标准收费疑点",
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00",
+          "discharge_time": "2026-03-21 00:00",
+          "stay_days": 9
+        },
+        "per_day_items": [
+          {
+            "item_code": "0307003",
+            "item_name": "生命体征监测",
+            "charge_type": "按日",
+            "dates": [
+              "2026-03-12 00:00",
+              "2026-03-13 00:00",
+              "2026-03-14 00:00",
+              "2026-03-15 00:00",
+              "2026-03-16 00:00",
+              "2026-03-17 00:00",
+              "2026-03-18 00:00",
+              "2026-03-19 00:00",
+              "2026-03-20 00:00",
+              "2026-03-21 00:00",
+              "2026-03-22 00:00",
+              "2026-03-23 00:00"
+            ]
+          }
+        ]
+      },
+      "annotation": {
+        "note": "官方超标准收费样本；本产品的 R2 判定算子直接落这条口径",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-004"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-005",
+      "dataset": "G2-operators",
+      "rule_id": "R4",
+      "category": "split_item_charge",
+      "expected_verdict": "flag",
+      "flag_kind": "violation",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.3 分解项目收费（条例第 38 条第 3 项）"
+      },
+      "reason": "一个 300 元的检查项目被拆成两项分别收费合计 420 元，且矩阵标明两项都含在主项目内涵里——应产出分解项目收费疑点",
+      "is_negative": false,
+      "input": {
+        "main_item": {
+          "item_code": "0315009",
+          "item_name": "肺功能检查（含通气测定）",
+          "amount": "300.00"
+        },
+        "fee_lines": [
+          {
+            "item_code": "0315010",
+            "item_name": "肺功能通气测定",
+            "amount": "220.00",
+            "occurred_at": "2026-03-18 10:00",
+            "category_14": "03"
+          },
+          {
+            "item_code": "0315011",
+            "item_name": "肺功能残气量测定",
+            "amount": "200.00",
+            "occurred_at": "2026-03-18 10:00",
+            "category_14": "03"
+          }
+        ],
+        "matrix": {
+          "0315009": [
+            "0315010",
+            "0315011"
+          ]
+        }
+      },
+      "annotation": {
+        "note": "官方分解项目收费样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-005"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-006",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:串换项目",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.4 第 2 项（条例第 38 条第 4 项）"
+      },
+      "reason": "属医保目录与上传内容的串换稽核，需要物价与目录口径，不在费用行归因算子覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "费用明细为「磁共振平扫（医保乙类）」，检查执行单实为不能报销的自费项目"
+        },
+        "out_of_scope_rule": "串换项目"
+      },
+      "annotation": {
+        "note": "官方串换项目样本；映射为覆盖范围外的负样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-006"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-007",
+      "dataset": "G2-operators",
+      "rule_id": "R5",
+      "category": "not_matching_order",
+      "expected_verdict": "flag",
+      "flag_kind": "evidence_missing",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.6 虚构医药服务项目：费用清单记录与医嘱或实际使用不符（条例第 38 条第 4 项）"
+      },
+      "reason": "费用清单有这笔手术费，但本次导出中查无对应医嘱与执行记录——本系统标「无依据」并要求人工核实，**不直接判违规**",
+      "is_negative": false,
+      "input": {
+        "fee_line": {
+          "fee_line_id": "F-G2-007",
+          "item_code": "0312004",
+          "item_name": "手术费（腹腔镜阑尾切除）",
+          "amount": "1800.00",
+          "occurred_at": "2026-03-24 13:00",
+          "category_14": "06"
+        },
+        "order_hit": false,
+        "execution_present": false
+      },
+      "annotation": {
+        "note": "官方虚构医药服务项目样本；本产品口径更窄：只标依据不足，违规定性由人工做",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-007"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-008",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:超目录限定支付范围用药",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§06 超目录限定支付范围 + 智能审核规则 §4-2（条例第 38 条第 6 项）"
+      },
+      "reason": "属医保目录限定适应症稽核，需要药品限定条件库，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "违反限定适应症（条件）用药"
+        },
+        "out_of_scope_rule": "超目录限定支付范围用药"
+      },
+      "annotation": {
+        "note": "官方目录稽核样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-008"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-009",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:超目录限定支付范围（机构级别）",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "智能审核规则 §4-3（条例第 38 条第 6 项）"
+      },
+      "reason": "属机构级别与目录限定比对，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "限定医院类型级别不符"
+        },
+        "out_of_scope_rule": "超目录限定支付范围"
+      },
+      "annotation": {
+        "note": "官方目录稽核样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-009"
+      }
+    },
+    {
+      "case_id": "G2-FRAUD-010",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:挂床住院",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§3.2 挂床住院（条例第 38 条第 1 项）"
+      },
+      "reason": "属住院行为稽核，不在费用行归因算子覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "场景": "住院期间不在院接受治疗/回家休养"
+        },
+        "out_of_scope_rule": "挂床住院"
+      },
+      "annotation": {
+        "note": "官方挂床住院样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "fraud-010"
+      }
+    },
+    {
+      "case_id": "G2-QC-001",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:结算清单主诊断唯一性",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§3 填报硬规则第 4 项（主诊断唯一性）"
+      },
+      "reason": "属结算清单结构质控，不在费用行归因算子覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "出院诊断数": 2,
+          "主要诊断": "空"
+        },
+        "out_of_scope_rule": "结算清单主诊断唯一性"
+      },
+      "annotation": {
+        "note": "官方结算清单质控样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-001"
+      }
+    },
+    {
+      "case_id": "G2-QC-002",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:结算清单主手术操作唯一性",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§3 填报硬规则第 4 项（主手术操作唯一性）"
+      },
+      "reason": "属结算清单结构质控，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "主要诊断": "急性阑尾炎",
+          "手术操作数": 3,
+          "主要手术操作": "空"
+        },
+        "out_of_scope_rule": "结算清单主手术操作唯一性"
+      },
+      "annotation": {
+        "note": "官方结算清单质控样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-002"
+      }
+    },
+    {
+      "case_id": "G2-QC-003",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:结算清单离院方式联动",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§3 填报硬规则第 4 项（离院方式 2/3 须填拟接收机构）"
+      },
+      "reason": "属结算清单结构质控，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "主要诊断": "急性阑尾炎",
+          "主要手术操作": "腹腔镜下阑尾切除术",
+          "离院方式": "2"
+        },
+        "out_of_scope_rule": "结算清单离院方式联动"
+      },
+      "annotation": {
+        "note": "官方结算清单质控样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-003"
+      }
+    },
+    {
+      "case_id": "G2-QC-004",
+      "dataset": "G2-operators",
+      "rule_id": "R1",
+      "category": "fee_date_out_of_stay",
+      "expected_verdict": "flag",
+      "flag_kind": "violation",
+      "expected_basis": {
+        "文件": "domain/rules/医保违规负面清单.md",
+        "文号": "《医疗保障基金使用监督管理条例》（国务院令第 735 号）",
+        "条款": "§4 智能审核规则条目第 6 项：费用日期不在住院期间（条例第 38 条第 1、3 项）"
+      },
+      "reason": "住院 03-01 ~ 03-10，这笔费用发生在 03-15，超出住院日期范围——应产出费用日期越期疑点",
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-01 00:00",
+          "discharge_time": "2026-03-10 00:00",
+          "stay_days": 9
+        },
+        "fee_line": {
+          "fee_line_id": "F-G2-004",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "occurred_at": "2026-03-15 00:00",
+          "category_14": "04"
+        }
+      },
+      "annotation": {
+        "note": "官方越期样本；本产品 R1 判定算子直接落这条口径",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-004"
+      }
+    },
+    {
+      "case_id": "G2-QC-005",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:ICD-10 医保版结构",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保编码规则_ICD与药品.md",
+        "文号": "医保发〔2019〕55 号",
+        "条款": "§1 ICD-10 医保版结构"
+      },
+      "reason": "属诊断编码结构校验，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "诊断代码": "A09.9"
+        },
+        "out_of_scope_rule": "ICD-10 医保版结构"
+      },
+      "annotation": {
+        "note": "官方编码校验样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-005"
+      }
+    },
+    {
+      "case_id": "G2-QC-006",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:名称与代码同时填报",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§3 填报硬规则第 2 项（名称与代码同时填报）"
+      },
+      "reason": "属结算清单填报规则，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "诊断代码": "J45",
+          "填报要求": "仅填代码不填名称"
+        },
+        "out_of_scope_rule": "名称与代码同时填报"
+      },
+      "annotation": {
+        "note": "官方填报规则样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-006"
+      }
+    },
+    {
+      "case_id": "G2-QC-007",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:诊断与性别匹配",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§3 填报硬规则（性别分流编码校验）"
+      },
+      "reason": "属诊断编码校验，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "患者性别": "男",
+          "诊断": "子宫肌瘤"
+        },
+        "out_of_scope_rule": "诊断与性别匹配"
+      },
+      "annotation": {
+        "note": "官方编码校验样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-007"
+      }
+    },
+    {
+      "case_id": "G2-QC-008",
+      "dataset": "G2-operators",
+      "rule_id": "",
+      "category": "out_of_scope:清单分区互斥",
+      "expected_verdict": "pass",
+      "flag_kind": "",
+      "expected_basis": {
+        "文件": "domain/dictionaries/医保结算清单字段规范.md",
+        "文号": "《医疗保障基金结算清单填写规范》",
+        "条款": "§1 数据指标分区（门诊慢特病与住院分区互斥）"
+      },
+      "reason": "属清单分区校验，不在本产品覆盖范围；本系统不产出疑点",
+      "is_negative": true,
+      "input": {
+        "scenario": {
+          "门诊慢特病患者": "无需填报住院诊疗信息"
+        },
+        "out_of_scope_rule": "清单分区互斥"
+      },
+      "annotation": {
+        "note": "官方分区校验样本",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "复用 domain/cases 官方案例集并人工映射",
+        "source_case_id": "qc-008"
+      }
+    }
+  ]
+}

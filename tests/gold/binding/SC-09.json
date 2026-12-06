@@ -1,0 +1,309 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-09",
+  "title": "特殊口腔护理（按次）· 项目名含生僻字",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "G1-P-045",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-09",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "项目名含 GB18030 生僻字，医嘱号直连；生僻字只影响显示，不得影响绑定",
+      "expected_binding": {
+        "order_no": "O20260320001",
+        "execution_no": "E20260320001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F801",
+          "admission_no": "ZY20260312001",
+          "item_code": "0305008",
+          "item_name": "𤭢口腔护理液（特殊配方）",
+          "amount": "15.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-20 22:40:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260320001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0305008",
+            "order_content": "特殊口腔护理，按次",
+            "order_time": "2026-03-20 22:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320001",
+            "order_no": "O20260320001",
+            "exec_time": "2026-03-20 22:45:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "生僻字项目名：读得出来、绑得回去",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "特殊口腔护理（按次）· 项目名含生僻字"
+      }
+    },
+    {
+      "case_id": "G1-P-046",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-09",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "次日护理不带医嘱号，按项目码取唯一候选（另一条医嘱尚未开立）",
+      "expected_binding": {
+        "order_no": "O20260320001",
+        "execution_no": "E20260320002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F802",
+          "admission_no": "ZY20260312001",
+          "item_code": "0305008",
+          "item_name": "𤭢口腔护理液（特殊配方）",
+          "amount": "15.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-21 22:40:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0305008",
+            "order_content": "特殊口腔护理，按次",
+            "order_time": "2026-03-20 22:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320002",
+            "order_no": "O20260320001",
+            "exec_time": "2026-03-21 22:45:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "生僻字项目靠项目码匹配，不靠名称相似度",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "特殊口腔护理（按次）· 项目名含生僻字"
+      }
+    },
+    {
+      "case_id": "G1-P-047",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-09",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "晨间护理单独一条医嘱，医嘱号直连",
+      "expected_binding": {
+        "order_no": "O20260320002",
+        "execution_no": "E20260320003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F803",
+          "admission_no": "ZY20260312001",
+          "item_code": "0305008",
+          "item_name": "口腔护理（特殊配方）",
+          "amount": "15.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-23 07:20:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260320002",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0305008",
+            "order_content": "特殊口腔护理（晨起），按次",
+            "order_time": "2026-03-23 07:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320003",
+            "order_no": "O20260320002",
+            "exec_time": "2026-03-23 07:25:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一项目不同班次各开一条医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "特殊口腔护理（按次）· 项目名含生僻字"
+      }
+    },
+    {
+      "case_id": "G1-P-048",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-09",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "出院前夜护理，费用行带 03-20 开立的医嘱号；距开立 6 天仍在窗口内",
+      "expected_binding": {
+        "order_no": "O20260320001",
+        "execution_no": "E20260320004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F804",
+          "admission_no": "ZY20260312001",
+          "item_code": "0305008",
+          "item_name": "𤭢口腔护理液（特殊配方）",
+          "amount": "15.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-26 22:40:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260320001",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0305008",
+            "order_content": "特殊口腔护理，按次",
+            "order_time": "2026-03-20 22:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320004",
+            "order_no": "O20260320001",
+            "exec_time": "2026-03-26 22:45:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "距开立第 6 天仍属窗口内",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "特殊口腔护理（按次）· 项目名含生僻字"
+      }
+    }
+  ]
+}

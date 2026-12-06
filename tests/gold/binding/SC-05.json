@@ -1,0 +1,384 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-05",
+  "title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断",
+  "category": "bind_charge_type_inferred",
+  "case_count": 5,
+  "cases": [
+    {
+      "case_id": "G1-P-026",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-05",
+      "category": "bind_charge_type_inferred",
+      "expected_verdict": "bound",
+      "expected_basis": "费用行计费方式为空，按项目码目录 0306001 推断为按次，与医嘱内容判出的计费方式一致；须在依据卡标「推断」",
+      "expected_binding": {
+        "order_no": "O20260316001",
+        "execution_no": "E20260316001",
+        "cross_day": false,
+        "charge_type_inferred": true,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F401",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "",
+          "occurred_at": "2026-03-16 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-16 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-16 09:10:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "计费方式缺失靠目录推断，且必须标明是推断不是原值",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断"
+      }
+    },
+    {
+      "case_id": "G1-P-027",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-05",
+      "category": "bind_charge_type_inferred",
+      "expected_verdict": "bound",
+      "expected_basis": "次日雾化不带医嘱号，按住院号 + 项目码取唯一医嘱；计费方式仍需目录推断",
+      "expected_binding": {
+        "order_no": "O20260316001",
+        "execution_no": "E20260316002",
+        "cross_day": false,
+        "charge_type_inferred": true,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F402",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "",
+          "occurred_at": "2026-03-17 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316001",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-16 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316002",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-17 09:10:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一按次医嘱覆盖多日雾化",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断"
+      }
+    },
+    {
+      "case_id": "G1-P-028",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-05",
+      "category": "bind_charge_type_inferred",
+      "expected_verdict": "bound",
+      "expected_basis": "第三日雾化，费用行显式带「按次」，无需推断；医嘱号直连",
+      "expected_binding": {
+        "order_no": "O20260316001",
+        "execution_no": "E20260316003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F403",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-18 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316001",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-16 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316003",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-18 09:10:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "导出里计费方式列有时填有时空",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断"
+      }
+    },
+    {
+      "case_id": "G1-P-029",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-05",
+      "category": "bind_charge_type_inferred",
+      "expected_verdict": "bound",
+      "expected_basis": "加压雾化项目码不同，医嘱号直连；计费方式按目录推断为按次",
+      "expected_binding": {
+        "order_no": "O20260316002",
+        "execution_no": "E20260316004",
+        "cross_day": false,
+        "charge_type_inferred": true,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F404",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306002",
+          "item_name": "雾化吸入（加压）",
+          "amount": "28.00",
+          "charge_type": "",
+          "occurred_at": "2026-03-19 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316002",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306002",
+            "order_content": "雾化吸入（加压），按次",
+            "order_time": "2026-03-19 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316004",
+            "order_no": "O20260316002",
+            "exec_time": "2026-03-19 09:10:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同族不同项目码，各归各的医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断"
+      }
+    },
+    {
+      "case_id": "G1-P-030",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-05",
+      "category": "bind_charge_type_inferred",
+      "expected_verdict": "bound",
+      "expected_basis": "出院前一天雾化，不带医嘱号，按住院号 + 项目码取唯一候选；仍在计费窗口内",
+      "expected_binding": {
+        "order_no": "O20260316001",
+        "execution_no": "E20260316005",
+        "cross_day": false,
+        "charge_type_inferred": true,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F405",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "",
+          "occurred_at": "2026-03-22 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-16 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316005",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-22 09:10:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "末日治疗照常",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "雾化吸入（按次）· 费用行计费方式缺失需按目录推断"
+      }
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-24",
+  "title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条",
+  "category": "reject_ambiguous_multi_order",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "G1-N-033",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "同一住院同一项目两条雾化医嘱先后开立（08:00 / 08:10），都有执行记录，四层过后仍并列——须人工指定，不得自动取第一条",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320001",
+          "O20260320002"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1601",
+          "admission_no": "ZY20260315002",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-20 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-20 08:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          },
+          {
+            "order_no": "O20260320002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-20 08:10:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320001",
+            "order_no": "O20260320001",
+            "exec_time": "2026-03-20 08:50:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          },
+          {
+            "execution_no": "E20260320002",
+            "order_no": "O20260320002",
+            "exec_time": "2026-03-20 09:05:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "并列多解是本系统最重要的拒判场景：依据卡带错出处比没有出处更糟",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-034",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条静脉输液医嘱相隔 30 分钟开立，费用发生在两条之后，无从判定对应哪条",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320003",
+          "O20260320004"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1602",
+          "admission_no": "ZY20260315002",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-21 09:00:00+08:00",
+          "category_14": "11",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320003",
+            "admission_no": "ZY20260315002",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-21 08:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          },
+          {
+            "order_no": "O20260320004",
+            "admission_no": "ZY20260315002",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-21 08:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320003",
+            "order_no": "O20260320003",
+            "exec_time": "2026-03-21 08:50:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          },
+          {
+            "execution_no": "E20260320004",
+            "order_no": "O20260320004",
+            "exec_time": "2026-03-21 09:10:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目两条医嘱：并列候选交人工指定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-035",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "同一医生短时间内两次开立同项目肌注医嘱，执行记录各一条",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320005",
+          "O20260320006"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1603",
+          "admission_no": "ZY20260315002",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320005",
+            "admission_no": "ZY20260315002",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-22 08:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          },
+          {
+            "order_no": "O20260320006",
+            "admission_no": "ZY20260315002",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-22 08:20:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320005",
+            "order_no": "O20260320005",
+            "exec_time": "2026-03-22 08:50:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          },
+          {
+            "execution_no": "E20260320006",
+            "order_no": "O20260320006",
+            "exec_time": "2026-03-22 09:05:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目多医嘱歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-036",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条按日导尿管医嘱相隔 30 分钟开立，覆盖同一天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320007",
+          "O20260320008"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1604",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-23 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320007",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-22 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!8"
+          },
+          {
+            "order_no": "O20260320008",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-22 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!9"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320007",
+            "order_no": "O20260320007",
+            "exec_time": "2026-03-23 00:00:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!8"
+          },
+          {
+            "execution_no": "E20260320008",
+            "order_no": "O20260320008",
+            "exec_time": "2026-03-23 00:00:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!9"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目同样会并列",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-037",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条换药医嘱内容完全相同，仅开立时间相差 10 分钟",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320009",
+          "O20260320010"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1605",
+          "admission_no": "ZY20260315002",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320009",
+            "admission_no": "ZY20260315002",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-24 09:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!10"
+          },
+          {
+            "order_no": "O20260320010",
+            "admission_no": "ZY20260315002",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-24 09:40:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!11"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320009",
+            "order_no": "O20260320009",
+            "exec_time": "2026-03-24 09:50:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!10"
+          },
+          {
+            "execution_no": "E20260320010",
+            "order_no": "O20260320010",
+            "exec_time": "2026-03-24 09:55:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!11"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "内容相同、时间相近：无从区分，只能人工指定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-038",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条按日监测医嘱分属不同日期开立，费用记在其中一天，两条都覆盖该日",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320011",
+          "O20260320012"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1606",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-25 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320011",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-21 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!12"
+          },
+          {
+            "order_no": "O20260320012",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-22 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!13"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320011",
+            "order_no": "O20260320011",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!12"
+          },
+          {
+            "execution_no": "E20260320012",
+            "order_no": "O20260320012",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!13"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "跨日开立的按日医嘱并列",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-039",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条血常规医嘱相隔 10 分钟开立，费用发生在 08:00，两条都在窗口内",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320013",
+          "O20260320014"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1607",
+          "admission_no": "ZY20260315002",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-26 08:00:00+08:00",
+          "category_14": "08",
+          "order_no": "",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320013",
+            "admission_no": "ZY20260315002",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-26 07:40:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!14"
+          },
+          {
+            "order_no": "O20260320014",
+            "admission_no": "ZY20260315002",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-26 07:50:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!15"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320013",
+            "order_no": "O20260320013",
+            "exec_time": "2026-03-26 07:45:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!14"
+          },
+          {
+            "execution_no": "E20260320014",
+            "order_no": "O20260320014",
+            "exec_time": "2026-03-26 08:05:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!15"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "检验科同项目并列",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    },
+    {
+      "case_id": "G1-N-040",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-24",
+      "category": "reject_ambiguous_multi_order",
+      "expected_verdict": "ambiguous",
+      "expected_basis": "两条精密输液器医嘱相隔 10 分钟开立，按量计费方式一致",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": [
+          "O20260320015",
+          "O20260320016"
+        ]
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-20 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1608",
+          "admission_no": "ZY20260315002",
+          "item_code": "0316005",
+          "item_name": "输液器（精密）",
+          "amount": "45.00",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-20 14:00:00+08:00",
+          "category_14": "07",
+          "order_no": "",
+          "source_row_ref": "费用明细!9"
+        },
+        "orders": [
+          {
+            "order_no": "O20260320015",
+            "admission_no": "ZY20260315002",
+            "item_code": "0316005",
+            "order_content": "输液器（精密），按量",
+            "order_time": "2026-03-20 13:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!16"
+          },
+          {
+            "order_no": "O20260320016",
+            "admission_no": "ZY20260315002",
+            "item_code": "0316005",
+            "order_content": "输液器（精密），按量",
+            "order_time": "2026-03-20 13:40:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!17"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260320015",
+            "order_no": "O20260320015",
+            "exec_time": "2026-03-20 13:40:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!16"
+          },
+          {
+            "execution_no": "E20260320016",
+            "order_no": "O20260320016",
+            "exec_time": "2026-03-20 14:05:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!17"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "耗材类并列同样要拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "同项目多医嘱并列 · 多解时列候选，绝不自动取第一条"
+      }
+    }
+  ]
+}

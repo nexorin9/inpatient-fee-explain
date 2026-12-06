@@ -1,0 +1,61 @@
+{
+  "version": "2026.03",
+  "note": "岗位策略表：谁（岗位）能查哪些科室、一次最多查多少条、能查多早的数据、能做哪些操作。信息科在院内服务器上维护一份，通过环境变量 FEE_POLICY_FILE 指向它；本文件是随包基线（开发态用），口径偏紧。文件读不到时按安全默认拒绝全部查询。",
+  "roles": {
+    "住院收费处收费员": {
+      "allowed_depts": ["心内科", "普外科", "骨科", "呼吸内科", "神经内科", "消化内科"],
+      "denied_depts": [],
+      "max_results": 200,
+      "lookback_days": 90,
+      "window_start": "",
+      "window_end": "",
+      "allowed_operations": ["attribution", "explanation_archive"],
+      "admission_no_pattern": "^ZY[0-9]{6,12}$",
+      "require_audit": true
+    },
+    "住院收费处组长": {
+      "allowed_depts": ["心内科", "普外科", "骨科", "呼吸内科", "神经内科", "消化内科"],
+      "denied_depts": [],
+      "max_results": 400,
+      "lookback_days": 365,
+      "window_start": "",
+      "window_end": "",
+      "allowed_operations": ["attribution", "explanation_archive", "refund_approve"],
+      "admission_no_pattern": "^ZY[0-9]{6,12}$",
+      "require_audit": true
+    },
+    "财务科": {
+      "allowed_depts": ["*"],
+      "denied_depts": [],
+      "max_results": 500,
+      "lookback_days": 365,
+      "window_start": "",
+      "window_end": "",
+      "allowed_operations": ["attribution", "export"],
+      "admission_no_pattern": "^ZY[0-9]{6,12}$",
+      "require_audit": true
+    },
+    "医保办": {
+      "allowed_depts": ["*"],
+      "denied_depts": [],
+      "max_results": 500,
+      "lookback_days": 180,
+      "window_start": "",
+      "window_end": "",
+      "allowed_operations": ["attribution", "export"],
+      "admission_no_pattern": "^ZY[0-9]{6,12}$",
+      "require_audit": true
+    },
+    "信息科运维": {
+      "allowed_depts": ["*"],
+      "denied_depts": [],
+      "max_results": 1000,
+      "lookback_days": 0,
+      "window_start": "",
+      "window_end": "",
+      "allowed_operations": ["attribution", "export", "doctor"],
+      "admission_no_pattern": "^ZY[0-9]{6,12}$",
+      "require_audit": true
+    }
+  }
+}

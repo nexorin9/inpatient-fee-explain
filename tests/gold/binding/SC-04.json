@@ -1,0 +1,459 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-04",
+  "title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立",
+  "category": "bind_per_day_by_item_code",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "G1-P-020",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "床位费医嘱在入院前一天 22:00 开立，费用记在入院当天 00:00；跨自然日执行属按日项目的常态",
+      "expected_binding": {
+        "order_no": "O20260315001",
+        "execution_no": "E20260315001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F301",
+          "admission_no": "ZY20260315002",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-15 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "O20260315001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-14 22:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315001",
+            "order_no": "O20260315001",
+            "exec_time": "2026-03-15 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目的医嘱通常提前一天开立，跨自然日不是异常",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    },
+    {
+      "case_id": "G1-P-021",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "次日床位费不带医嘱号，按住院号 + 项目码取唯一医嘱；仍在计费窗口内",
+      "expected_binding": {
+        "order_no": "O20260315001",
+        "execution_no": "E20260315001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F302",
+          "admission_no": "ZY20260315002",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-16 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-14 22:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315001",
+            "order_no": "O20260315001",
+            "exec_time": "2026-03-15 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目每日一行，不带医嘱号靠项目码 + 时间窗",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    },
+    {
+      "case_id": "G1-P-022",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "第三日床位费，同一住院唯一床位医嘱，命中",
+      "expected_binding": {
+        "order_no": "O20260315001",
+        "execution_no": "E20260315001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F303",
+          "admission_no": "ZY20260315002",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-17 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-14 22:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315001",
+            "order_no": "O20260315001",
+            "exec_time": "2026-03-15 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一条按日医嘱覆盖整个住院期，不按天重复开医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    },
+    {
+      "case_id": "G1-P-023",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "出院前最后一日床位费，住院期内，命中同一医嘱",
+      "expected_binding": {
+        "order_no": "O20260315001",
+        "execution_no": "E20260315001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F304",
+          "admission_no": "ZY20260315002",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-21 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-14 22:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315001",
+            "order_no": "O20260315001",
+            "exec_time": "2026-03-15 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "末日床位费照常收费，属住院期间",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    },
+    {
+      "case_id": "G1-P-024",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "陪护费按日，医嘱号直连，执行记录在费用当天，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260315002",
+        "execution_no": "E20260315002",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F305",
+          "admission_no": "ZY20260315002",
+          "item_code": "0317006",
+          "item_name": "陪护费",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-16 00:00:00+08:00",
+          "category_14": "14",
+          "order_no": "O20260315002",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0317006",
+            "order_content": "陪护费，按日",
+            "order_time": "2026-03-15 09:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315002",
+            "order_no": "O20260315002",
+            "exec_time": "2026-03-16 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "陪护费这类代办服务同样可回溯",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    },
+    {
+      "case_id": "G1-P-025",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-04",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "空调费单独一条按日医嘱，医嘱号直连；医嘱提前一天开立，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260315003",
+        "execution_no": "E20260315003",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-15 00:00:00+08:00",
+          "discharge_time": "2026-03-22 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F306",
+          "admission_no": "ZY20260315002",
+          "item_code": "0318014",
+          "item_name": "空调费",
+          "amount": "8.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-15 00:00:00+08:00",
+          "category_14": "14",
+          "order_no": "O20260315003",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260315003",
+            "admission_no": "ZY20260315002",
+            "item_code": "0318014",
+            "order_content": "空调费，按日",
+            "order_time": "2026-03-14 22:05:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260315003",
+            "order_no": "O20260315003",
+            "exec_time": "2026-03-15 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同日的床位费与空调费各归各的医嘱，不合并成一条",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "床位费 / 陪护费 / 空调费（按日）· 医嘱提前一天开立"
+      }
+    }
+  ]
+}

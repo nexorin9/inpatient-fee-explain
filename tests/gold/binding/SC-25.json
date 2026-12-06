@@ -1,0 +1,499 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-25",
+  "title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束",
+  "category": "reject_out_of_window",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "G1-N-041",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "医嘱 03-12 08:30 开立、03-12 09:30 执行，费用记在 03-21 09:00，距开立 9 天，超出 7 天计费窗口",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1701",
+          "admission_no": "ZY20260312001",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-21 09:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260312001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-12 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312001",
+            "order_no": "O20260312001",
+            "exec_time": "2026-03-12 09:30:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "执行记录齐全也不等于能挂这条医嘱：时间窗是最硬的约束",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-042",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "肌注医嘱 03-12 开立，费用 03-23 记，距开立 11 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1702",
+          "admission_no": "ZY20260312001",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-23 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260312002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-12 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312002",
+            "order_no": "O20260312002",
+            "exec_time": "2026-03-12 09:10:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "超窗 11 天",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-043",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "监测医嘱 03-12 21:00 开立，费用记在 03-25 00:00",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1703",
+          "admission_no": "ZY20260312001",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-25 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260312003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-12 21:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312003",
+            "order_no": "O20260312003",
+            "exec_time": "2026-03-13 00:00:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目超窗同样拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-044",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "换药医嘱 03-11 开立，费用 03-20 记，距开立 9 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1704",
+          "admission_no": "ZY20260312001",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-20 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260312004",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312004",
+            "admission_no": "ZY20260312001",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-11 09:40:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312004",
+            "order_no": "O20260312004",
+            "exec_time": "2026-03-11 09:55:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "住院第 9 天的换药不能再挂第 1 天的医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-045",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "耗材医嘱 03-13 开立，耗材费 03-24 记，距开立 11 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1705",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-24 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260312005",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312005",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-13 08:50:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312005",
+            "order_no": "O20260312005",
+            "exec_time": "2026-03-13 09:00:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按量耗材超窗",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-046",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "雾化医嘱 03-14 开立，费用 03-22 记，距开立 8 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1706",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260312006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312006",
+            "admission_no": "ZY20260312001",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-14 08:30:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312006",
+            "order_no": "O20260312006",
+            "exec_time": "2026-03-14 09:00:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "超窗 8 天：刚过 7 天也要拒判，不给「差一点」的余地",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    },
+    {
+      "case_id": "G1-N-047",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-25",
+      "category": "reject_out_of_window",
+      "expected_verdict": "rejected",
+      "expected_basis": "留置医嘱 03-12 21:30 开立，费用记在 03-26 00:00",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-12 00:00:00+08:00",
+          "discharge_time": "2026-03-27 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1707",
+          "admission_no": "ZY20260312001",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-26 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260312007",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260312007",
+            "admission_no": "ZY20260312001",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-12 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!8"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260312007",
+            "order_no": "O20260312007",
+            "exec_time": "2026-03-13 00:00:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!8"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "跨日执行不等于跨窗：跨自然日仍要落在 7 天窗口内",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "跨日执行但费用超出计费窗口 · 窗口是最硬的约束"
+      }
+    }
+  ]
+}

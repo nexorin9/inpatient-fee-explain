@@ -1,0 +1,47 @@
+{
+  "generated_by": "scripts/bench_capacity.py",
+  "scale": {
+    "fee_lines": 3224,
+    "orders": 3411,
+    "executions": 3339,
+    "notes": 382,
+    "entries": 10356
+  },
+  "write_ms": {
+    "n": 200,
+    "p50": 2.617499965708703,
+    "p95": 5.1350159745197566,
+    "mean": 2.9483897623140365,
+    "max": 12.399915955029428
+  },
+  "per_1000_rows_ms": 56.94070610880719,
+  "query_ms": {
+    "n": 60,
+    "p50": 0.935916556045413,
+    "p95": 1.3784086040686816,
+    "mean": 1.0150895783832918,
+    "max": 1.7642920138314366
+  },
+  "query_samples": 60,
+  "archive": {
+    "cutoff": "2026-09-06T23:36:43+08:00",
+    "elapsed_ms": 482.8027500770986,
+    "moved_admissions": 171,
+    "moved_entries": 8890,
+    "current_before": 10356,
+    "current_after": 1466,
+    "shard_count": 128,
+    "archived_query_ok": true,
+    "archived_search_hits": 10
+  },
+  "machine": {
+    "platform": "Darwin 25.5.0",
+    "machine": "arm64",
+    "cpu": "arm",
+    "cpu_count": "10",
+    "memory": "16 GB",
+    "python": "3.10.20",
+    "sqlite": "3.53.3"
+  },
+  "report": "reports/capacity.md"
+}

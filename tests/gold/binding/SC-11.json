@@ -1,0 +1,459 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-11",
+  "title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "G1-P-054",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "手术费医嘱号直连；执行记录在手术室，医嘱开立科室与执行科室一致",
+      "expected_binding": {
+        "order_no": "O20260323001",
+        "execution_no": "E20260323001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1001",
+          "admission_no": "ZY20260318003",
+          "item_code": "0312004",
+          "item_name": "手术费（腹腔镜阑尾切除）",
+          "amount": "1800.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 13:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260323001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323001",
+            "admission_no": "ZY20260318003",
+            "item_code": "0312004",
+            "order_content": "手术费（腹腔镜阑尾切除），按次",
+            "order_time": "2026-03-24 08:30:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "主刀医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323001",
+            "order_no": "O20260323001",
+            "exec_time": "2026-03-24 12:30:00+08:00",
+            "exec_nurse": "器械护士孙",
+            "exec_dept": "手术室",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "手术类：开立与执行都在手术室，科室口径一致",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    },
+    {
+      "case_id": "G1-P-055",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "麻醉费单独一条医嘱与执行记录，与手术费各自绑定，不合并",
+      "expected_binding": {
+        "order_no": "O20260323002",
+        "execution_no": "E20260323002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1002",
+          "admission_no": "ZY20260318003",
+          "item_code": "0313007",
+          "item_name": "麻醉费（全身麻醉）",
+          "amount": "900.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 11:30:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260323002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323002",
+            "admission_no": "ZY20260318003",
+            "item_code": "0313007",
+            "order_content": "麻醉费（全身麻醉），按次",
+            "order_time": "2026-03-24 08:00:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "麻醉医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323002",
+            "order_no": "O20260323002",
+            "exec_time": "2026-03-24 11:00:00+08:00",
+            "exec_nurse": "麻醉护士王",
+            "exec_dept": "手术室",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "手术当天多笔费用各自有医嘱，不产生歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    },
+    {
+      "case_id": "G1-P-056",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "备皮项目码与手术费不同，医嘱号直连，不依赖项目名推断",
+      "expected_binding": {
+        "order_no": "O20260323003",
+        "execution_no": "E20260323003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1003",
+          "admission_no": "ZY20260318003",
+          "item_code": "0315009",
+          "item_name": "手术备皮",
+          "amount": "30.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 10:30:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260323003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323003",
+            "admission_no": "ZY20260318003",
+            "item_code": "0315009",
+            "order_content": "手术备皮，按次",
+            "order_time": "2026-03-24 10:10:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "器械护士",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323003",
+            "order_no": "O20260323003",
+            "exec_time": "2026-03-24 10:25:00+08:00",
+            "exec_nurse": "器械护士孙",
+            "exec_dept": "手术室",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "项目码不同的配套项目靠医嘱号区分",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    },
+    {
+      "case_id": "G1-P-057",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "术前注射由病区开立病区执行，科室一致",
+      "expected_binding": {
+        "order_no": "O20260323004",
+        "execution_no": "E20260323004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1004",
+          "admission_no": "ZY20260318003",
+          "item_code": "0309002",
+          "item_name": "肌肉注射（术前）",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 09:40:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260323004",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323004",
+            "admission_no": "ZY20260318003",
+            "item_code": "0309002",
+            "order_content": "肌肉注射（术前），按次",
+            "order_time": "2026-03-24 09:20:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323004",
+            "order_no": "O20260323004",
+            "exec_time": "2026-03-24 09:35:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "普外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一台手术跨科室多笔费用，科室各自一致",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    },
+    {
+      "case_id": "G1-P-058",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "术前检查由检验科开立、检验科执行",
+      "expected_binding": {
+        "order_no": "O20260323005",
+        "execution_no": "E20260323005",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1005",
+          "admission_no": "ZY20260318003",
+          "item_code": "0302005",
+          "item_name": "血常规检查（术前）",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 08:20:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260323005",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323005",
+            "admission_no": "ZY20260318003",
+            "item_code": "0302005",
+            "order_content": "血常规检查（术前），按次",
+            "order_time": "2026-03-24 08:00:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323005",
+            "order_no": "O20260323005",
+            "exec_time": "2026-03-24 08:15:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "术前检查与手术费用各自独立绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    },
+    {
+      "case_id": "G1-P-059",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-11",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "麻醉监测费用在术后 14:10 记，医嘱 08:10 开立，窗口内，执行科室一致",
+      "expected_binding": {
+        "order_no": "O20260323006",
+        "execution_no": "E20260323006",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-23 00:00:00+08:00",
+          "discharge_time": "2026-03-30 00:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1006",
+          "admission_no": "ZY20260318003",
+          "item_code": "0313008",
+          "item_name": "麻醉监测",
+          "amount": "260.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-24 14:20:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260323006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260323006",
+            "admission_no": "ZY20260318003",
+            "item_code": "0313008",
+            "order_content": "麻醉监测，按次",
+            "order_time": "2026-03-24 08:10:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "麻醉医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260323006",
+            "order_no": "O20260323006",
+            "exec_time": "2026-03-24 14:10:00+08:00",
+            "exec_nurse": "麻醉护士王",
+            "exec_dept": "手术室",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "术后计费仍属同一医嘱的计费窗口",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "手术 / 麻醉 / 术前配套费用 · 同一台手术多笔各自绑定"
+      }
+    }
+  ]
+}

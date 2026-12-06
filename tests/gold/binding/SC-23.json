@@ -1,0 +1,569 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-23",
+  "title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂",
+  "category": "reject_per_day_over_stay",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "G1-N-025",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "住院 03-16 ~ 03-25 共 9 天，床位费记到第 10 天（03-25），按日计费天数已超实际住院天数",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1501",
+          "admission_no": "ZY20260312001",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-25 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-24 22:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日天数超住院天数：绑定层面即无有效住院期间可挂，另构成 R2 疑点",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-026",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "生命体征监测按日记到第 10 天，超出实际住院天数",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1502",
+          "admission_no": "ZY20260312001",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-25 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260316002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-24 21:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316002",
+            "order_no": "O20260316002",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日监测同样受住院天数约束",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-027",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "导尿管留置按日记到第 11 天，超出住院天数",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1503",
+          "admission_no": "ZY20260312001",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-26 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260316003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-24 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316003",
+            "order_no": "O20260316003",
+            "exec_time": "2026-03-26 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "留置类按日项目超天数",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-028",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "陪护费按日记到第 12 天，超出住院天数",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1504",
+          "admission_no": "ZY20260312001",
+          "item_code": "0317006",
+          "item_name": "陪护费",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-27 00:00:00+08:00",
+          "category_14": "14",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-24 22:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "代办服务类按日项目也要受住院天数约束",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-029",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "空调费按日记到第 13 天，超出住院天数",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1505",
+          "admission_no": "ZY20260312001",
+          "item_code": "0318014",
+          "item_name": "空调费",
+          "amount": "8.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-28 00:00:00+08:00",
+          "category_14": "14",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-24 22:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一条床位医嘱不代表可以无限期按日计费",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-030",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "换床后重开床位医嘱，旧医嘱仍在按日记费并已记到第 10 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1506",
+          "admission_no": "ZY20260312001",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-25 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "O20260316006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316006",
+            "admission_no": "ZY20260312001",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-24 22:10:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316004",
+            "order_no": "O20260316006",
+            "exec_time": "2026-03-25 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "重开医嘱 + 超天数：两个问题叠加，一律拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-031",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "监测费记到 03-30，远超住院结束日 03-25",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1507",
+          "admission_no": "ZY20260312001",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-30 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260316007",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316007",
+            "admission_no": "ZY20260312001",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-29 21:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316005",
+            "order_no": "O20260316007",
+            "exec_time": "2026-03-30 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "越期天数更多，性质相同",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    },
+    {
+      "case_id": "G1-N-032",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-23",
+      "category": "reject_per_day_over_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "留置费记到 03-29，超出住院期间 4 天",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1508",
+          "admission_no": "ZY20260312001",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-29 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260316008",
+          "source_row_ref": "费用明细!9"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316008",
+            "admission_no": "ZY20260312001",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-28 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316006",
+            "order_no": "O20260316008",
+            "exec_time": "2026-03-29 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目越期",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "按日计费天数超出实际住院天数 · 无有效住院期间可挂"
+      }
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-07",
+  "title": "导尿管留置（按日）· 连续多日 + 二次开立",
+  "category": "bind_per_day_by_item_code",
+  "case_count": 5,
+  "cases": [
+    {
+      "case_id": "G1-P-036",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-07",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "医嘱号直连；导尿管医嘱前一日 21:30 开立，费用记在入院当天 00:00，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260318001",
+        "execution_no": "E20260318001",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F601",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-18 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260318001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260318001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-17 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260318001",
+            "order_no": "O20260318001",
+            "exec_time": "2026-03-18 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日留置类医嘱同样提前开立",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "导尿管留置（按日）· 连续多日 + 二次开立"
+      }
+    },
+    {
+      "case_id": "G1-P-037",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-07",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "次日留置费不带医嘱号，按住院号 + 项目码取唯一候选医嘱",
+      "expected_binding": {
+        "order_no": "O20260318001",
+        "execution_no": "E20260318002",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F602",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-19 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260318001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-17 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260318002",
+            "order_no": "O20260318001",
+            "exec_time": "2026-03-19 00:00:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一条按日医嘱覆盖整个留置期",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "导尿管留置（按日）· 连续多日 + 二次开立"
+      }
+    },
+    {
+      "case_id": "G1-P-038",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-07",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "第三日留置费，另一条同项目医嘱尚未开立（时间窗过滤后只剩唯一候选），命中",
+      "expected_binding": {
+        "order_no": "O20260318001",
+        "execution_no": "E20260318003",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F603",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-21 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260318001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-17 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260318003",
+            "order_no": "O20260318001",
+            "exec_time": "2026-03-21 00:00:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目多次开立时，靠时间窗把未开立的候选剔掉，不判歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "导尿管留置（按日）· 连续多日 + 二次开立"
+      }
+    },
+    {
+      "case_id": "G1-P-039",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-07",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "拔管后重新留置，费用行带新医嘱号，直连 03-23 开立的那条",
+      "expected_binding": {
+        "order_no": "O20260318002",
+        "execution_no": "E20260318004",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F604",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-24 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "O20260318002",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260318002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-23 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260318004",
+            "order_no": "O20260318002",
+            "exec_time": "2026-03-24 00:00:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目二次开立靠医嘱号区分，不产生歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "导尿管留置（按日）· 连续多日 + 二次开立"
+      }
+    },
+    {
+      "case_id": "G1-P-040",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-07",
+      "category": "bind_per_day_by_item_code",
+      "expected_verdict": "bound",
+      "expected_basis": "留置第 5 日，距首条医嘱开立 5 天仍在 7 天窗口内，唯一候选，命中",
+      "expected_binding": {
+        "order_no": "O20260318001",
+        "execution_no": "E20260318005",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F605",
+          "admission_no": "ZY20260315002",
+          "item_code": "0308006",
+          "item_name": "导尿管留置",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-22 00:00:00+08:00",
+          "category_14": "10",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260318001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0308006",
+            "order_content": "导尿管留置，按日",
+            "order_time": "2026-03-17 21:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260318005",
+            "order_no": "O20260318001",
+            "exec_time": "2026-03-22 00:00:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "窗口按开立时间算，不是按住院首日",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "导尿管留置（按日）· 连续多日 + 二次开立"
+      }
+    }
+  ]
+}

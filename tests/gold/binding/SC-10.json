@@ -1,0 +1,329 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-10",
+  "title": "有医嘱有费用但窗口内无执行记录 · 依据不完整",
+  "category": "bind_without_execution",
+  "case_count": 5,
+  "cases": [
+    {
+      "case_id": "G1-P-049",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-10",
+      "category": "bind_without_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "医嘱存在、时间窗内、计费方式一致，但护理执行表里本条医嘱没有执行记录——能回溯到医嘱，执行人与执行时间缺项",
+      "expected_binding": {
+        "order_no": "O20260319001",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F901",
+          "admission_no": "ZY20260315002",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-19 09:40:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": []
+      },
+      "annotation": {
+        "note": "依据不完整不等于有错：依据卡须写「未见执行记录」，不判违规",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "有医嘱有费用但窗口内无执行记录 · 依据不完整"
+      }
+    },
+    {
+      "case_id": "G1-P-050",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-10",
+      "category": "bind_without_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "次日换药同样无执行记录，医嘱号直连",
+      "expected_binding": {
+        "order_no": "O20260319001",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F902",
+          "admission_no": "ZY20260315002",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-20 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319001",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-19 09:40:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": []
+      },
+      "annotation": {
+        "note": "医嘱侧完整、执行侧缺失的典型",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "有医嘱有费用但窗口内无执行记录 · 依据不完整"
+      }
+    },
+    {
+      "case_id": "G1-P-051",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-10",
+      "category": "bind_without_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "注射医嘱无对应执行记录，绑定到医嘱并标执行缺项",
+      "expected_binding": {
+        "order_no": "O20260319002",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F903",
+          "admission_no": "ZY20260315002",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-21 08:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319002",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-21 07:50:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": []
+      },
+      "annotation": {
+        "note": "欠执行签不改变「这笔钱对应哪条医嘱」",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "有医嘱有费用但窗口内无执行记录 · 依据不完整"
+      }
+    },
+    {
+      "case_id": "G1-P-052",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-10",
+      "category": "bind_without_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "手术费只记在护理执行表之外（手术记录单另存），本系统取数范围内没有执行记录；医嘱侧完整",
+      "expected_binding": {
+        "order_no": "O20260319003",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F904",
+          "admission_no": "ZY20260315002",
+          "item_code": "0312004",
+          "item_name": "手术费（腹腔镜阑尾切除）",
+          "amount": "1800.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 13:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260319003",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319003",
+            "admission_no": "ZY20260315002",
+            "item_code": "0312004",
+            "order_content": "手术费（腹腔镜阑尾切除），按次",
+            "order_time": "2026-03-22 08:30:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "主刀医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": []
+      },
+      "annotation": {
+        "note": "手术类依据缺口：须说明执行记录不在取数范围，而不是判无依据",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "有医嘱有费用但窗口内无执行记录 · 依据不完整"
+      }
+    },
+    {
+      "case_id": "G1-P-053",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-10",
+      "category": "bind_without_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "麻醉费同手术费情形：麻醉记录单不在本次取数范围",
+      "expected_binding": {
+        "order_no": "O20260319004",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-18 00:00:00+08:00",
+          "discharge_time": "2026-03-25 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F905",
+          "admission_no": "ZY20260315002",
+          "item_code": "0313007",
+          "item_name": "麻醉费（全身麻醉）",
+          "amount": "900.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 11:30:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260319004",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319004",
+            "admission_no": "ZY20260315002",
+            "item_code": "0313007",
+            "order_content": "麻醉费（全身麻醉），按次",
+            "order_time": "2026-03-22 08:00:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "麻醉医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": []
+      },
+      "annotation": {
+        "note": "同一次手术的两条费用各自绑定各自医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "有医嘱有费用但窗口内无执行记录 · 依据不完整"
+      }
+    }
+  ]
+}

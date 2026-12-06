@@ -1,0 +1,288 @@
+/* ============================================================================
+ * 住院费用解释系统 · 设计令牌 (Design Tokens)
+ * ----------------------------------------------------------------------------
+ * 硬约束来源：uis/UI_BASELINE.md（医院信息系统视觉基线 v1）
+ * 规则：
+ *   1. 令牌先行 —— 颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效时长一律走变量；
+ *      业务样式文件只允许出现 0、1px、100% 三种裸值。
+ *   2. Web 端字号用 rem（尊重浏览器字号偏好），不用 px。
+ *   3. 语义四色（success / warning / danger / info）状态专用，不得挪作装饰。
+ *   4. 焦点环必须可见，prefers-reduced-motion 必须降级。
+ *   5. 数字列统一 tabular-nums，金额右对齐。
+ * 维护：改本文件的同时同步 design-system/default/tokens.json。
+ * ========================================================================== */
+
+/* === 1. 原始色板 (PRIMITIVES) =============================================
+ * 仅在此处出现具体色值；语义层只引用原始色板。                              */
+:root {
+  /* 中性 */
+  --palette-white: #FFFFFF;
+  --palette-gray-25: #F4F6F7;   /* 行悬停底 */
+  --palette-gray-50: #F7F8F8;   /* 页面背景 */
+  --palette-gray-100: #F1F4F5;  /* 表头 / 次级底 */
+  --palette-gray-200: #E3E7EA;  /* 分隔线 hairline */
+  --palette-gray-300: #D3D9DE;
+  --palette-gray-400: #98A2AC;  /* 占位文字 / 禁用 */
+  --palette-gray-500: #5B6670;  /* 次要文字 */
+  --palette-gray-700: #2E3740;
+  --palette-gray-900: #1A1F24;  /* 主文字 */
+
+  /* 主色：深靛蓝（机构识别色方向，饱和度 57% < 60%，配白字对比度 6.7:1） */
+  --palette-blue-50: #EDF2FA;
+  --palette-blue-100: #D3DEEF;
+  --palette-blue-600: #2F5AA8;
+  --palette-blue-700: #26498C;
+  --palette-blue-800: #1E3C74;
+  --palette-cyan-600: #0E7490;
+  --palette-violet-600: #4338CA;
+
+  /* 语义四色 */
+  --palette-danger: #B42318;
+  --palette-danger-subtle: #FEF3F2;
+  --palette-warning: #B54708;
+  --palette-warning-subtle: #FFFAEB;
+  --palette-success: #067647;
+  --palette-success-subtle: #ECFDF3;
+  --palette-info: #175CD3;
+  --palette-info-subtle: #EFF8FF;
+
+  /* 功能色（只用于图表与分组标签，不承担状态含义） */
+  --palette-chart-3: var(--palette-violet-600);
+}
+
+/* === 2. 语义层 (SEMANTIC) ================================================== */
+:root {
+  /* 背景与表面 */
+  --color-bg-page: var(--palette-gray-50);
+  --color-bg-surface: var(--palette-white);
+  --color-bg-muted: var(--palette-gray-100);
+  --color-bg-hover: var(--palette-gray-25);
+  --color-bg-selected: var(--palette-blue-50);
+  --color-bg-inverse: var(--palette-gray-900);
+
+  /* 描边 */
+  --color-border: var(--palette-gray-200);
+  --color-border-strong: var(--palette-gray-300);
+  --color-border-focus: var(--palette-blue-800);
+
+  /* 文字 */
+  --color-text: var(--palette-gray-900);
+  --color-text-secondary: var(--palette-gray-500);
+  --color-text-tertiary: var(--palette-gray-400);
+  --color-text-on-primary: var(--palette-white);
+  --color-text-inverse: var(--palette-white);
+
+  /* 主色：只用于主按钮、选中态、关键数据，不做大面积背景 */
+  --color-primary: var(--palette-blue-600);
+  --color-primary-hover: var(--palette-blue-700);
+  --color-primary-active: var(--palette-blue-800);
+  --color-primary-subtle: var(--palette-blue-50);
+  --color-primary-border: var(--palette-blue-100);
+
+  /* 语义四色（状态专用） */
+  --color-success: var(--palette-success);
+  --color-success-subtle: var(--palette-success-subtle);
+  --color-warning: var(--palette-warning);
+  --color-warning-subtle: var(--palette-warning-subtle);
+  --color-danger: var(--palette-danger);
+  --color-danger-subtle: var(--palette-danger-subtle);
+  --color-info: var(--palette-info);
+  --color-info-subtle: var(--palette-info-subtle);
+
+  /* 图表 / 分组 */
+  --color-chart-1: var(--palette-blue-600);
+  --color-chart-2: var(--palette-cyan-600);
+  --color-chart-3: var(--palette-chart-3);
+
+  /* 焦点环 */
+  --color-ring: var(--palette-blue-800);
+}
+
+/* === 3. 字体与排版 (TYPOGRAPHY) ============================================
+ * 中文字体栈全部为系统字体，院内网出不去也不需要联网字体。
+ * 字号基数 14（界面密度高于内容站），阶梯 11/12/13/14/16/20/26/32。      */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+               system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  --text-2xs: 0.6875rem;  /* 11px 辅助标记、单位、轴标签 */
+  --text-xs: 0.75rem;     /* 12px 表头、标签、说明 */
+  --text-sm: 0.8125rem;   /* 13px 表格正文 */
+  --text-base: 0.875rem;  /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;        /* 16px 区块标题 */
+  --text-xl: 1.25rem;     /* 20px 小节标题 */
+  --text-2xl: 1.625rem;   /* 26px 页面主标题 */
+  --text-3xl: 2rem;       /* 32px 概览数字 */
+
+  --leading-tight: 1.1;    /* 数字卡片 */
+  --leading-heading: 1.25; /* 标题 */
+  --leading-body: 1.5;     /* 正文 */
+  --leading-table: 1.35;   /* 表格 */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em; /* 仅用于 11px 辅助标记，不做全大写强调 */
+}
+
+/* === 4. 间距与栅格 (SPACING) ===============================================
+ * 4 为基数、8 为主格；表格行高 36 / 32 / 44 三档。                        */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --layout-sidebar: 240px;
+  --layout-sidebar-sm: 200px;  /* 1024–1439 档队列列宽 */
+  --layout-sidebar-md: 220px;  /* 768–1023 档队列列宽 */
+  --layout-drawer: 380px;   /* 解释单抽屉宽度 */
+  --layout-drawer-sm: 360px;/* 窄屏抽屉浮层宽度 */
+  --layout-content-max: 1280px;
+  --layout-gutter: var(--space-4);
+  --layout-search-field: 220px;   /* 住院号输入框 */
+  --layout-selection-field: 160px;/* 组长授权输入框 */
+  --layout-fact-max: 760px;       /* 依据事实区最大宽，避免一行铺太散 */
+  --layout-desc-max: 56ch;        /* 说明段最大行宽 */
+  --layout-name-max: 22ch;        /* 队列项目名截断宽 */
+  --layout-name-max-sm: 14ch;     /* 极窄屏截断宽 */
+  --layout-toast-max: 480px;      /* toast 最大宽 */
+  --layout-toast-lift: 0px;       /* toast 离底距离 = 底部勾选区实测高度，由界面写入 */
+  --layout-skel-time: 96px;       /* 骨架行：时间列 */
+  --layout-skel-amount: 72px;     /* 骨架行：金额列 */
+  --layout-skel-state: 64px;      /* 骨架行：状态列 */
+  --layout-queue-max-h: 320px;    /* 极窄屏队列区最大高 */
+
+  --size-row-default: 36px;
+  --size-row-compact: 32px;
+  --size-row-clickable: 44px;
+  --size-header: 40px;
+
+  --size-control-sm: 32px;
+  --size-control-md: 36px;
+  --size-control-lg: 44px;
+
+  --size-icon-sm: 14px;
+  --size-icon-md: 16px;
+  --size-icon-lg: 20px;
+
+  --icon-stroke-width: 2;  /* Lucide 线性图标描边宽度 */
+
+  --size-badge: 20px;     /* 状态徽标高度 */
+  --size-tag: 24px;       /* 标签 / 出处行号高度 */
+  --size-col-amount: 72px;/* 队列表金额列宽 */
+}
+
+/* === 5. 圆角与阴影 (RADIUS & ELEVATION) ==================================== */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(26, 31, 36, 0.06);   /* 卡片 */
+  --shadow-2: 0 4px 12px rgba(26, 31, 36, 0.10);  /* 浮层 / 抽屉 */
+  --shadow-3: 0 12px 32px rgba(26, 31, 36, 0.14); /* 模态 */
+}
+
+/* === 6. 动效 (MOTION) ======================================================
+ * 四档时长只允许用在三处：按钮按下 120ms、悬停 180ms、面板抽屉 240ms、
+ * 路由切换 320ms。超过三处即视为装饰。                                     */
+:root {
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+
+  --ease-in: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+
+  --motion-press: translateY(1px);
+  --motion-slide: 16px; /* 位移幅度上限 24px */
+
+  /* 骨架屏微光周期：加载指示，不属装饰性动效 */
+  --dur-skeleton: 1200ms;
+}
+
+/* === 6b. 透明度与层级 ====================================================
+ * 禁用态、骨架屏、抽屉遮罩的透明度统一走令牌，不在业务样式里散写数字。 */
+:root {
+  --opacity-disabled: 0.45;
+  --opacity-muted: 0.72;
+  --opacity-scrim: 0.4;
+  --opacity-skeleton: 0.6;
+
+  --z-drawer: 30;
+  --z-toast: 40;
+}
+
+/* === 7. 焦点环 (FOCUS RING) ================================================
+ * 每个可交互元素都要有；禁止用 outline:none 代替。                          */
+:root {
+  --ring-width: 2px;
+  --ring-offset: 2px;
+}
+
+/* === 8. 基础层 (BASE) ======================================================
+ * 与令牌同文件落地，保证任何业务样式文件引用令牌即可生效。                   */
+
+:root {
+  color-scheme: light;
+}
+
+/* 焦点可见：所有可交互元素通用 */
+:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* 鼠标点击不显示焦点环，键盘导航必须显示 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 数字列等宽对齐：金额、天数、计数、比率 */
+.tabular,
+.num,
+td.num,
+th.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 右对齐只给「表格里的数值列」。通用工具类 .tabular / .num 只管等宽数字，
+   不带对齐——否则依据卡里的「开立时间」这类字段值会被拉到右边，与标签脱开。 */
+td.num,
+th.num,
+td.col-amount {
+  text-align: right;
+}
+
+/* 动效降级：只保留透明度变化，去掉位移 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

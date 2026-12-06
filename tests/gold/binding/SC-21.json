@@ -1,0 +1,569 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-21",
+  "title": "医嘱已作废 · 依据本身已失效，不得引用",
+  "category": "reject_order_voided",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "G1-N-009",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "医嘱开立后即作废（作废早于费用发生时间），费用不应产生——不得拿一条已作废医嘱当依据",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1301",
+          "admission_no": "ZY20260315002",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-16 09:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260316001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316001",
+            "admission_no": "ZY20260315002",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-16 08:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316001",
+            "order_no": "O20260316001",
+            "exec_time": "2026-03-16 08:45:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "作废医嘱即便有执行记录也不作为依据",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-010",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "第二条输液医嘱同样已作废",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1302",
+          "admission_no": "ZY20260315002",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-16 15:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260316002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316002",
+            "admission_no": "ZY20260315002",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-16 14:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316002",
+            "order_no": "O20260316002",
+            "exec_time": "2026-03-16 14:45:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同批次多条作废医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-011",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "肌注医嘱作废，费用仍记在其上",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1303",
+          "admission_no": "ZY20260315002",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-17 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316003",
+            "admission_no": "ZY20260315002",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-17 08:30:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316003",
+            "order_no": "O20260316003",
+            "exec_time": "2026-03-17 08:45:00+08:00",
+            "exec_nurse": "护士赵",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "作废 + 有执行记录：仍拒判，因为依据本身已失效",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-012",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "换药医嘱作废，费用未同步冲销",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1304",
+          "admission_no": "ZY20260315002",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-18 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260316004",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316004",
+            "admission_no": "ZY20260315002",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-18 09:40:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316004",
+            "order_no": "O20260316004",
+            "exec_time": "2026-03-18 09:55:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "作废未冲销是退费线索，须人工核实",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-013",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "费用行未带医嘱号，同项目唯一医嘱已作废",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1305",
+          "admission_no": "ZY20260315002",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 08:00:00+08:00",
+          "category_14": "08",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316005",
+            "admission_no": "ZY20260315002",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-19 07:30:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316005",
+            "order_no": "O20260316005",
+            "exec_time": "2026-03-19 07:45:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "无医嘱号 + 唯一候选已作废 → 拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-014",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "耗材医嘱作废，耗材费已记",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1306",
+          "admission_no": "ZY20260315002",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-20 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260316006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316006",
+            "admission_no": "ZY20260315002",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-20 08:50:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "李医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316006",
+            "order_no": "O20260316006",
+            "exec_time": "2026-03-20 08:55:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已执行",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "耗材作废同样要拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-015",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "床位费医嘱作废（换床后重开），但费用记在已作废那条上",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1307",
+          "admission_no": "ZY20260315002",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-21 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "O20260316007",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316007",
+            "admission_no": "ZY20260315002",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-20 22:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!8"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316007",
+            "order_no": "O20260316007",
+            "exec_time": "2026-03-21 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!8"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目换床重开医嘱，旧医嘱费用不挂旧医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    },
+    {
+      "case_id": "G1-N-016",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-21",
+      "category": "reject_order_voided",
+      "expected_verdict": "rejected",
+      "expected_basis": "监测医嘱作废，监测费仍记",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260315002",
+          "admit_time": "2026-03-16 00:00:00+08:00",
+          "discharge_time": "2026-03-23 00:00:00+08:00",
+          "dept": "泌尿外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1308",
+          "admission_no": "ZY20260315002",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-22 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260316008",
+          "source_row_ref": "费用明细!9"
+        },
+        "orders": [
+          {
+            "order_no": "O20260316008",
+            "admission_no": "ZY20260315002",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-21 21:00:00+08:00",
+            "order_dept": "泌尿外科",
+            "order_doctor": "值班医生",
+            "order_status": "作废",
+            "source_row_ref": "医嘱!9"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260316008",
+            "order_no": "O20260316008",
+            "exec_time": "2026-03-22 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "泌尿外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!9"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "作废医嘱不作依据",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "医嘱已作废 · 依据本身已失效，不得引用"
+      }
+    }
+  ]
+}

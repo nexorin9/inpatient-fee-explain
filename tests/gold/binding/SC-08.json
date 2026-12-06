@@ -1,0 +1,309 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-08",
+  "title": "肌肉注射（按次）· 治疗执行类",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "G1-P-041",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-08",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "医嘱号直连，执行记录在费用前 5 分钟，科室一致",
+      "expected_binding": {
+        "order_no": "O20260319001",
+        "execution_no": "E20260319001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-19 00:00:00+08:00",
+          "discharge_time": "2026-03-26 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F701",
+          "admission_no": "ZY20260312001",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 09:30:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-19 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319001",
+            "order_no": "O20260319001",
+            "exec_time": "2026-03-19 09:25:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "标准治疗类绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "肌肉注射（按次）· 治疗执行类"
+      }
+    },
+    {
+      "case_id": "G1-P-042",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-08",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "夜间注射不带医嘱号，按项目码取唯一候选，同一医嘱第二次执行取就近的一条",
+      "expected_binding": {
+        "order_no": "O20260319001",
+        "execution_no": "E20260319002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-19 00:00:00+08:00",
+          "discharge_time": "2026-03-26 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F702",
+          "admission_no": "ZY20260312001",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 21:15:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-19 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319002",
+            "order_no": "O20260319001",
+            "exec_time": "2026-03-19 21:10:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同一医嘱多次执行，按执行时间就近匹配",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "肌肉注射（按次）· 治疗执行类"
+      }
+    },
+    {
+      "case_id": "G1-P-043",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-08",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "新医嘱直连，费用与执行同日上午",
+      "expected_binding": {
+        "order_no": "O20260319002",
+        "execution_no": "E20260319003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-19 00:00:00+08:00",
+          "discharge_time": "2026-03-26 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F703",
+          "admission_no": "ZY20260312001",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-22 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319002",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-22 09:20:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319003",
+            "order_no": "O20260319002",
+            "exec_time": "2026-03-22 09:55:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "换医嘱后费用随之切换",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "肌肉注射（按次）· 治疗执行类"
+      }
+    },
+    {
+      "case_id": "G1-P-044",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-08",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "住院第 7 天注射，距 03-22 开立 3 天，仍在窗口内",
+      "expected_binding": {
+        "order_no": "O20260319002",
+        "execution_no": "E20260319004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-19 00:00:00+08:00",
+          "discharge_time": "2026-03-26 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F704",
+          "admission_no": "ZY20260312001",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-25 08:40:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260319002",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260319002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-22 09:20:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260319004",
+            "order_no": "O20260319002",
+            "exec_time": "2026-03-25 08:35:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "临出院前最后一次治疗",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "肌肉注射（按次）· 治疗执行类"
+      }
+    }
+  ]
+}

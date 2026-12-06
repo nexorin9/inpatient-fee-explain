@@ -1,0 +1,525 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-20",
+  "title": "无对应医嘱 · 费用行找不到任何可回溯的依据",
+  "category": "reject_no_matching_order",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "G1-N-001",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "本次导出中不存在 0321015 的医嘱，费用行也无医嘱号——没有可回溯的依据",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1201",
+          "admission_no": "ZY20260312001",
+          "item_code": "0321015",
+          "item_name": "一次性备皮刀",
+          "amount": "8.00",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-13 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-13 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313001",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 09:25:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "无对应医嘱：不得凭项目名猜一条出来",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-002",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "同住院内没有雾化吸入的医嘱，导出中仅有肌肉注射与生命体征监测医嘱",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1202",
+          "admission_no": "ZY20260312001",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-14 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-12 21:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313002",
+            "order_no": "O20260313002",
+            "exec_time": "2026-03-13 00:00:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同住院有别的医嘱不构成候选：项目码对不上就不绑",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-003",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "费用行携带的医嘱号 O20260313099 在本次导出中查无此单",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1203",
+          "admission_no": "ZY20260312001",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-15 08:00:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260313099",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [],
+        "executions": []
+      },
+      "annotation": {
+        "note": "带医嘱号但查无此单：按「查无此单」拒判，不按「无医嘱」兜底",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-004",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "康复训练属康复科项目，本住院无康复科医嘱，费用来源不明",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1204",
+          "admission_no": "ZY20260312001",
+          "item_code": "0319003",
+          "item_name": "康复训练",
+          "amount": "45.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-16 15:00:00+08:00",
+          "category_14": "09",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-13 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313001",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 09:25:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "跨科室项目无医嘱：拒判并提示人工核实",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-005",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "陪护费按日收费，但本次导出无陪护费医嘱",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1205",
+          "admission_no": "ZY20260312001",
+          "item_code": "0317006",
+          "item_name": "陪护费",
+          "amount": "30.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-17 00:00:00+08:00",
+          "category_14": "14",
+          "order_no": "",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-12 21:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313002",
+            "order_no": "O20260313002",
+            "exec_time": "2026-03-13 00:00:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "代办服务类同样要讲得清来源",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-006",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "一次性注射器只有肌肉注射医嘱，无耗材医嘱",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1206",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-18 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-13 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313001",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 09:25:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "低值耗材无医嘱：拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-007",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "尿常规无对应医嘱",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1207",
+          "admission_no": "ZY20260312001",
+          "item_code": "0320018",
+          "item_name": "尿常规检查",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-19 08:30:00+08:00",
+          "category_14": "08",
+          "order_no": "",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260313001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-13 09:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "吴医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260313001",
+            "order_no": "O20260313001",
+            "exec_time": "2026-03-13 09:25:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "检验类无医嘱：拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    },
+    {
+      "case_id": "G1-N-008",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-20",
+      "category": "reject_no_matching_order",
+      "expected_verdict": "rejected",
+      "expected_basis": "床位费携带的医嘱号 O20260313098 在本次导出中查无此单",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-13 00:00:00+08:00",
+          "discharge_time": "2026-03-20 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1208",
+          "admission_no": "ZY20260312001",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-20 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "O20260313098",
+          "source_row_ref": "费用明细!9"
+        },
+        "orders": [],
+        "executions": []
+      },
+      "annotation": {
+        "note": "按日项目带错医嘱号同样要拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "无对应医嘱 · 费用行找不到任何可回溯的依据"
+      }
+    }
+  ]
+}

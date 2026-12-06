@@ -1,0 +1,1572 @@
+{
+  "meta": {
+    "description": "三路 conformance 样例：HIS 正式接口回放数据（与 xlsx / sql 同源）",
+    "admissions": 12,
+    "receiptNo": "HIS-RCP-CONFORMANCE-202603120001"
+  },
+  "resources": {
+    "fee": {
+      "code": "0",
+      "message": "成功",
+      "data": {
+        "rows": [
+          {
+            "feeLineId": "F0101",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0301001",
+            "itemName": "静脉输液（含药物配置）",
+            "amount": "12.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-12T09:00:00+08:00",
+            "category14": "11",
+            "orderNo": "O0101"
+          },
+          {
+            "feeLineId": "F0102",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0302005",
+            "itemName": "血常规检查",
+            "amount": "25.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-12T10:05:00+08:00",
+            "category14": "08",
+            "orderNo": "O0102"
+          },
+          {
+            "feeLineId": "F0103",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0303009",
+            "itemName": "一次性注射器",
+            "amount": "3.20",
+            "chargeType": "按量",
+            "occurredAt": "2026-03-12T11:10:00+08:00",
+            "category14": "07",
+            "orderNo": "O0103"
+          },
+          {
+            "feeLineId": "F0201",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0304002",
+            "itemName": "床位费",
+            "amount": "45.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-13T09:00:00+08:00",
+            "category14": "01",
+            "orderNo": "O0201"
+          },
+          {
+            "feeLineId": "F0202",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0306001",
+            "itemName": "雾化吸入",
+            "amount": "18.00",
+            "chargeType": null,
+            "occurredAt": "2026-03-13T10:05:00+08:00",
+            "category14": "09",
+            "orderNo": "O0202"
+          },
+          {
+            "feeLineId": "F0203",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0307003",
+            "itemName": "生命体征监测",
+            "amount": "6.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-13T11:10:00+08:00",
+            "category14": "12",
+            "orderNo": "O0203"
+          },
+          {
+            "feeLineId": "F0204",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0308006",
+            "itemName": "导尿管留置",
+            "amount": "30.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-13T12:15:00+08:00",
+            "category14": "10",
+            "orderNo": "O0204"
+          },
+          {
+            "feeLineId": "F0301",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0308006",
+            "itemName": "导尿管留置",
+            "amount": "30.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-14T09:00:00+08:00",
+            "category14": "10",
+            "orderNo": "O0301"
+          },
+          {
+            "feeLineId": "F0302",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0309002",
+            "itemName": "肌肉注射",
+            "amount": "6.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-14T10:05:00+08:00",
+            "category14": "07",
+            "orderNo": "O0302"
+          },
+          {
+            "feeLineId": "F0303",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0310001",
+            "itemName": "微量泵泵入",
+            "amount": "22.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-14T11:10:00+08:00",
+            "category14": "07",
+            "orderNo": "O0303"
+          },
+          {
+            "feeLineId": "F0304",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0311002",
+            "itemName": "心电监护",
+            "amount": "9.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-14T12:15:00+08:00",
+            "category14": "12",
+            "orderNo": "O0304"
+          },
+          {
+            "feeLineId": "F0305",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0301001",
+            "itemName": "静脉输液（含药物配置）",
+            "amount": null,
+            "chargeType": "按次",
+            "occurredAt": "2026-03-14T13:20:00+08:00",
+            "category14": "11",
+            "orderNo": "O0305"
+          },
+          {
+            "feeLineId": "F0401",
+            "admissionNo": "ZY20260312004",
+            "itemCode": "0311002",
+            "itemName": "心电监护",
+            "amount": "9.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-15T09:00:00+08:00",
+            "category14": "12",
+            "orderNo": "O0401"
+          },
+          {
+            "feeLineId": "F0402",
+            "admissionNo": "ZY20260312004",
+            "itemCode": "0301001",
+            "itemName": "静脉输液（含药物配置）",
+            "amount": "12.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-15T10:05:00+08:00",
+            "category14": "11",
+            "orderNo": "O0402"
+          },
+          {
+            "feeLineId": "F0403",
+            "admissionNo": "ZY20260312004",
+            "itemCode": "0302005",
+            "itemName": "血常规检查",
+            "amount": "25.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-15T11:10:00+08:00",
+            "category14": "08",
+            "orderNo": null
+          },
+          {
+            "feeLineId": "F0501",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0303009",
+            "itemName": null,
+            "amount": "3.20",
+            "chargeType": "按量",
+            "occurredAt": "2026-03-16T09:00:00+08:00",
+            "category14": "07",
+            "orderNo": "O0501"
+          },
+          {
+            "feeLineId": "F0502",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0304002",
+            "itemName": "床位费",
+            "amount": "45.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-16T10:05:00+08:00",
+            "category14": "01",
+            "orderNo": "O0502"
+          },
+          {
+            "feeLineId": "F0503",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0306001",
+            "itemName": "雾化吸入",
+            "amount": "18.00",
+            "chargeType": null,
+            "occurredAt": "2026-03-16T11:10:00+08:00",
+            "category14": "09",
+            "orderNo": "O0503"
+          },
+          {
+            "feeLineId": "F0504",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0307003",
+            "itemName": "生命体征监测",
+            "amount": "6.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-16T12:15:00+08:00",
+            "category14": "12",
+            "orderNo": "O0504"
+          },
+          {
+            "feeLineId": "F0601",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0307003",
+            "itemName": "生命体征监测",
+            "amount": "6.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-17T09:00:00+08:00",
+            "category14": "12",
+            "orderNo": "O0601"
+          },
+          {
+            "feeLineId": "F0602",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0308006",
+            "itemName": "导尿管留置",
+            "amount": "30.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-17T10:05:00+08:00",
+            "category14": "10",
+            "orderNo": "O0602"
+          },
+          {
+            "feeLineId": "F0603",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0309002",
+            "itemName": "肌肉注射",
+            "amount": "6.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-17T11:10:00+08:00",
+            "category14": "07",
+            "orderNo": "O0603"
+          },
+          {
+            "feeLineId": "F0604",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0310001",
+            "itemName": "微量泵泵入",
+            "amount": "22.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-17T12:15:00+08:00",
+            "category14": "07",
+            "orderNo": "O0604"
+          },
+          {
+            "feeLineId": "F0605",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0311002",
+            "itemName": "心电监护",
+            "amount": "9.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-17T13:20:00+08:00",
+            "category14": "12",
+            "orderNo": "O0605"
+          },
+          {
+            "feeLineId": "F0701",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0310001",
+            "itemName": "微量泵泵入",
+            "amount": "22.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-18T09:00:00+08:00",
+            "category14": "07",
+            "orderNo": "O0701"
+          },
+          {
+            "feeLineId": "F0702",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0311002",
+            "itemName": "心电监护",
+            "amount": "9.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-18T10:05:00+08:00",
+            "category14": "12",
+            "orderNo": "O0702"
+          },
+          {
+            "feeLineId": "F0703",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0301001",
+            "itemName": "静脉输液（含药物配置）",
+            "amount": "12.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-18T11:10:00+08:00",
+            "category14": "11",
+            "orderNo": "O0703"
+          },
+          {
+            "feeLineId": "F0801",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0302005",
+            "itemName": "血常规检查",
+            "amount": "25.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-19T09:00:00+08:00",
+            "category14": "08",
+            "orderNo": "O0801"
+          },
+          {
+            "feeLineId": "F0802",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0303009",
+            "itemName": "一次性注射器",
+            "amount": "3.20",
+            "chargeType": "按量",
+            "occurredAt": "2026-03-19T10:05:00+08:00",
+            "category14": "07",
+            "orderNo": "O0802"
+          },
+          {
+            "feeLineId": "F0803",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0304002",
+            "itemName": "床位费",
+            "amount": "45.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-19T11:10:00+08:00",
+            "category14": "01",
+            "orderNo": "O0803"
+          },
+          {
+            "feeLineId": "F0804",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0306001",
+            "itemName": "雾化吸入",
+            "amount": "18.00",
+            "chargeType": null,
+            "occurredAt": "2026-03-19T12:15:00+08:00",
+            "category14": "09",
+            "orderNo": null
+          },
+          {
+            "feeLineId": "F0901",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0306001",
+            "itemName": "雾化吸入",
+            "amount": "18.00",
+            "chargeType": null,
+            "occurredAt": "2026-03-20T09:00:00+08:00",
+            "category14": "09",
+            "orderNo": "O0901"
+          },
+          {
+            "feeLineId": "F0902",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0307003",
+            "itemName": "生命体征监测",
+            "amount": "6.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-20T10:05:00+08:00",
+            "category14": "12",
+            "orderNo": "O0902"
+          },
+          {
+            "feeLineId": "F0903",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0308006",
+            "itemName": "导尿管留置",
+            "amount": "30.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-20T11:10:00+08:00",
+            "category14": "10",
+            "orderNo": "O0903"
+          },
+          {
+            "feeLineId": "F0904",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0309002",
+            "itemName": "肌肉注射",
+            "amount": "6.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-20T12:15:00+08:00",
+            "category14": "07",
+            "orderNo": "O0904"
+          },
+          {
+            "feeLineId": "F0905",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0310001",
+            "itemName": "微量泵泵入",
+            "amount": "22.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-20T13:20:00+08:00",
+            "category14": "07",
+            "orderNo": "O0905"
+          },
+          {
+            "feeLineId": "F1001",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0309002",
+            "itemName": "𤭢肌肉注射",
+            "amount": "6.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-21T09:00:00+08:00",
+            "category14": "07",
+            "orderNo": "O1001"
+          },
+          {
+            "feeLineId": "F1002",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0310001",
+            "itemName": "微量泵泵入",
+            "amount": "22.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-21T10:05:00+08:00",
+            "category14": "07",
+            "orderNo": "O1002"
+          },
+          {
+            "feeLineId": "F1003",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0311002",
+            "itemName": "心电监护",
+            "amount": "9.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-21T11:10:00+08:00",
+            "category14": "12",
+            "orderNo": "O1003"
+          },
+          {
+            "feeLineId": "F1101",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0301001",
+            "itemName": "静脉输液（含药物配置）",
+            "amount": "12.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-22T09:00:00+08:00",
+            "category14": "11",
+            "orderNo": "O1101"
+          },
+          {
+            "feeLineId": "F1102",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0302005",
+            "itemName": "血常规检查",
+            "amount": "25.00",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-22T10:05:00+08:00",
+            "category14": "08",
+            "orderNo": "O1102"
+          },
+          {
+            "feeLineId": "F1103",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0303009",
+            "itemName": "一次性注射器",
+            "amount": "3.20",
+            "chargeType": "按量",
+            "occurredAt": "2026-03-22T11:10:00+08:00",
+            "category14": "07",
+            "orderNo": "O1103"
+          },
+          {
+            "feeLineId": "F1104",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0304002",
+            "itemName": "床位费",
+            "amount": "45.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-22T12:15:00+08:00",
+            "category14": "01",
+            "orderNo": "O1104"
+          },
+          {
+            "feeLineId": "F1201",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0304002",
+            "itemName": "床位费",
+            "amount": "45.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-23T09:00:00+08:00",
+            "category14": "01",
+            "orderNo": "O1201"
+          },
+          {
+            "feeLineId": "F1202",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0306001",
+            "itemName": "雾化吸入",
+            "amount": "18.00",
+            "chargeType": null,
+            "occurredAt": "2026-03-23T10:05:00+08:00",
+            "category14": "09",
+            "orderNo": "O1202"
+          },
+          {
+            "feeLineId": "F1203",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0307003",
+            "itemName": "生命体征监测",
+            "amount": "6.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-23T11:10:00+08:00",
+            "category14": "12",
+            "orderNo": "O1203"
+          },
+          {
+            "feeLineId": "F1204",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0308006",
+            "itemName": "导尿管留置",
+            "amount": "30.00",
+            "chargeType": "按日",
+            "occurredAt": "2026-03-23T12:15:00+08:00",
+            "category14": "10",
+            "orderNo": "O1204"
+          },
+          {
+            "feeLineId": "F1205",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0309002",
+            "itemName": "肌肉注射",
+            "amount": "6.50",
+            "chargeType": "按次",
+            "occurredAt": "2026-03-23T13:20:00+08:00",
+            "category14": "07",
+            "orderNo": null
+          }
+        ],
+        "total": 48
+      }
+    },
+    "order": {
+      "code": "0",
+      "message": "成功",
+      "data": {
+        "rows": [
+          {
+            "orderNo": "O0101",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0301001",
+            "orderContent": "静脉输液（含药物配置），按次",
+            "orderTime": "2026-03-12T08:20:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0102",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0302005",
+            "orderContent": "血常规检查，按次",
+            "orderTime": "2026-03-12T09:25:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0103",
+            "admissionNo": "ZY20260312001",
+            "itemCode": "0303009",
+            "orderContent": "一次性注射器（低值耗材），按量",
+            "orderTime": "2026-03-12T10:30:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0201",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0304002",
+            "orderContent": "床位费（普通病房），按日",
+            "orderTime": "2026-03-13T08:20:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0202",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0306001",
+            "orderContent": "雾化吸入，按次",
+            "orderTime": "2026-03-13T09:25:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0203",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0307003",
+            "orderContent": "生命体征监测，按日",
+            "orderTime": "2026-03-13T10:30:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0204",
+            "admissionNo": "ZY20260312002",
+            "itemCode": "0308006",
+            "orderContent": "导尿管留置，按日",
+            "orderTime": "2026-03-13T11:35:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0301",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0308006",
+            "orderContent": "导尿管留置，按日",
+            "orderTime": "2026-03-14T08:20:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0302",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0309002",
+            "orderContent": "肌肉注射，按次",
+            "orderTime": "2026-03-14T09:25:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0303",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0310001",
+            "orderContent": "微量泵泵入，按次",
+            "orderTime": "2026-03-14T10:30:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0304",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0311002",
+            "orderContent": "心电监护，按日",
+            "orderTime": "2026-03-14T11:35:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0305",
+            "admissionNo": "ZY20260312003",
+            "itemCode": "0301001",
+            "orderContent": "静脉输液（含药物配置），按次",
+            "orderTime": "2026-03-14T12:40:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0401",
+            "admissionNo": "ZY20260312004",
+            "itemCode": "0311002",
+            "orderContent": "心电监护，按日",
+            "orderTime": "2026-03-15T08:20:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0402",
+            "admissionNo": "ZY20260312004",
+            "itemCode": "0301001",
+            "orderContent": "静脉输液（含药物配置），按次",
+            "orderTime": "2026-03-15T09:25:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0501",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0303009",
+            "orderContent": "一次性注射器（低值耗材），按量",
+            "orderTime": "2026-03-16T08:20:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0502",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0304002",
+            "orderContent": "床位费（普通病房），按日",
+            "orderTime": "2026-03-16T09:25:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0503",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0306001",
+            "orderContent": "雾化吸入，按次",
+            "orderTime": "2026-03-16T10:30:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0504",
+            "admissionNo": "ZY20260312005",
+            "itemCode": "0307003",
+            "orderContent": "生命体征监测，按日",
+            "orderTime": "2026-03-16T11:35:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0601",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0307003",
+            "orderContent": "生命体征监测，按日",
+            "orderTime": "2026-03-17T08:20:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "作废"
+          },
+          {
+            "orderNo": "O0602",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0308006",
+            "orderContent": "导尿管留置，按日",
+            "orderTime": "2026-03-17T09:25:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0603",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0309002",
+            "orderContent": "肌肉注射，按次",
+            "orderTime": "2026-03-17T10:30:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0604",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0310001",
+            "orderContent": "微量泵泵入，按次",
+            "orderTime": "2026-03-17T11:35:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0605",
+            "admissionNo": "ZY20260312006",
+            "itemCode": "0311002",
+            "orderContent": "心电监护，按日",
+            "orderTime": "2026-03-17T12:40:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0701",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0310001",
+            "orderContent": "微量泵泵入，按次",
+            "orderTime": "2026-03-18T08:20:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0702",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0311002",
+            "orderContent": "心电监护，按日",
+            "orderTime": "2026-03-18T09:25:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0703",
+            "admissionNo": "ZY20260312007",
+            "itemCode": "0301001",
+            "orderContent": "静脉输液（含药物配置），按次",
+            "orderTime": "2026-03-18T10:30:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0801",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0302005",
+            "orderContent": "血常规检查，按次",
+            "orderTime": "2026-03-19T08:20:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0802",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0303009",
+            "orderContent": "一次性注射器（低值耗材），按量",
+            "orderTime": "2026-03-19T09:25:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0803",
+            "admissionNo": "ZY20260312008",
+            "itemCode": "0304002",
+            "orderContent": "床位费（普通病房），按日",
+            "orderTime": "2026-03-19T10:30:00+08:00",
+            "orderDept": "心血管内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0901",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0306001",
+            "orderContent": "雾化吸入，按次",
+            "orderTime": "2026-03-20T08:20:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0902",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0307003",
+            "orderContent": "生命体征监测，按日",
+            "orderTime": "2026-03-20T09:25:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0903",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0308006",
+            "orderContent": "导尿管留置，按日",
+            "orderTime": "2026-03-20T10:30:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0904",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0309002",
+            "orderContent": "肌肉注射，按次",
+            "orderTime": "2026-03-20T11:35:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O0905",
+            "admissionNo": "ZY20260312009",
+            "itemCode": "0310001",
+            "orderContent": "微量泵泵入，按次",
+            "orderTime": "2026-03-20T12:40:00+08:00",
+            "orderDept": "骨科",
+            "orderDoctor": "陈医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1001",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0309002",
+            "orderContent": "肌肉注射，按次",
+            "orderTime": "2026-03-21T08:20:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1002",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0310001",
+            "orderContent": "微量泵泵入，按次",
+            "orderTime": "2026-03-21T09:25:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1003",
+            "admissionNo": "ZY20260312010",
+            "itemCode": "0311002",
+            "orderContent": "心电监护，按日",
+            "orderTime": "2026-03-21T10:30:00+08:00",
+            "orderDept": "神经内科",
+            "orderDoctor": "刘医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1101",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0301001",
+            "orderContent": "静脉输液（含药物配置），按次",
+            "orderTime": "2026-03-22T08:20:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1102",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0302005",
+            "orderContent": "血常规检查，按次",
+            "orderTime": "2026-03-22T09:25:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1103",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0303009",
+            "orderContent": "一次性注射器（低值耗材），按量",
+            "orderTime": "2026-03-22T10:30:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1104",
+            "admissionNo": "ZY20260312011",
+            "itemCode": "0304002",
+            "orderContent": "床位费（普通病房），按日",
+            "orderTime": "2026-03-22T11:35:00+08:00",
+            "orderDept": "呼吸内科",
+            "orderDoctor": "孙医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1201",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0304002",
+            "orderContent": "床位费（普通病房），按日",
+            "orderTime": "2026-03-23T08:20:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1202",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0306001",
+            "orderContent": "雾化吸入，按次",
+            "orderTime": "2026-03-23T09:25:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1203",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0307003",
+            "orderContent": "生命体征监测，按日",
+            "orderTime": "2026-03-23T10:30:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          },
+          {
+            "orderNo": "O1204",
+            "admissionNo": "ZY20260312012",
+            "itemCode": "0308006",
+            "orderContent": "导尿管留置，按日",
+            "orderTime": "2026-03-23T11:35:00+08:00",
+            "orderDept": "消化内科",
+            "orderDoctor": "周医生",
+            "orderStatus": "已执行"
+          }
+        ],
+        "total": 45
+      }
+    },
+    "execution": {
+      "code": "0",
+      "message": "成功",
+      "data": {
+        "rows": [
+          {
+            "executionNo": "E0101",
+            "orderNo": "O0101",
+            "execTime": "2026-03-12T08:50:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312001"
+          },
+          {
+            "executionNo": "E0102",
+            "orderNo": "O0102",
+            "execTime": "2026-03-12T09:55:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312001"
+          },
+          {
+            "executionNo": "E0103",
+            "orderNo": "O0103",
+            "execTime": "2026-03-12T11:00:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312001"
+          },
+          {
+            "executionNo": "E0201",
+            "orderNo": "O0201",
+            "execTime": "2026-03-13T16:50:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312002"
+          },
+          {
+            "executionNo": "E0202",
+            "orderNo": "O0202",
+            "execTime": "2026-03-13T09:55:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312002"
+          },
+          {
+            "executionNo": "E0203",
+            "orderNo": "O0203",
+            "execTime": "2026-03-13T11:00:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312002"
+          },
+          {
+            "executionNo": "E0204",
+            "orderNo": "O0204",
+            "execTime": "2026-03-13T12:05:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312002"
+          },
+          {
+            "executionNo": "E0301",
+            "orderNo": "O0301",
+            "execTime": "2026-03-14T08:50:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312003"
+          },
+          {
+            "executionNo": "E0302",
+            "orderNo": "O0302",
+            "execTime": "2026-03-14T09:55:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312003"
+          },
+          {
+            "executionNo": "E0303",
+            "orderNo": "O0303",
+            "execTime": "2026-03-14T11:00:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312003"
+          },
+          {
+            "executionNo": "E0304",
+            "orderNo": "O0304",
+            "execTime": "2026-03-14T12:05:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312003"
+          },
+          {
+            "executionNo": "E0305",
+            "orderNo": "O0305",
+            "execTime": "2026-03-14T13:10:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312003"
+          },
+          {
+            "executionNo": "E0401",
+            "orderNo": "O0401",
+            "execTime": "2026-03-15T08:50:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312004"
+          },
+          {
+            "executionNo": "E0402",
+            "orderNo": "O0402",
+            "execTime": "2026-03-15T09:55:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312004"
+          },
+          {
+            "executionNo": "E0501",
+            "orderNo": "O0501",
+            "execTime": "2026-03-16T08:50:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312005"
+          },
+          {
+            "executionNo": "E0502",
+            "orderNo": "O0502",
+            "execTime": "2026-03-16T09:55:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312005"
+          },
+          {
+            "executionNo": "E0503",
+            "orderNo": "O0503",
+            "execTime": "2026-03-16T11:00:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312005"
+          },
+          {
+            "executionNo": "E0504",
+            "orderNo": "O0504",
+            "execTime": "2026-03-16T12:05:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312005"
+          },
+          {
+            "executionNo": "E0601",
+            "orderNo": "O0601",
+            "execTime": "2026-03-17T08:50:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312006"
+          },
+          {
+            "executionNo": "E0602",
+            "orderNo": "O0602",
+            "execTime": "2026-03-17T09:55:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312006"
+          },
+          {
+            "executionNo": "E0603",
+            "orderNo": "O0603",
+            "execTime": "2026-03-17T11:00:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312006"
+          },
+          {
+            "executionNo": "E0604",
+            "orderNo": "O0604",
+            "execTime": "2026-03-17T12:05:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312006"
+          },
+          {
+            "executionNo": "E0605",
+            "orderNo": "O0605",
+            "execTime": "2026-03-17T13:10:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312006"
+          },
+          {
+            "executionNo": "E0701",
+            "orderNo": "O0701",
+            "execTime": "2026-03-18T08:50:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312007"
+          },
+          {
+            "executionNo": "E0702",
+            "orderNo": "O0702",
+            "execTime": null,
+            "execNurse": "王护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312007"
+          },
+          {
+            "executionNo": "E0703",
+            "orderNo": "O0703",
+            "execTime": "2026-03-18T11:00:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312007"
+          },
+          {
+            "executionNo": "E0801",
+            "orderNo": "O0801",
+            "execTime": "2026-03-19T08:50:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312008"
+          },
+          {
+            "executionNo": "E0802",
+            "orderNo": "O0802",
+            "execTime": "2026-03-19T09:55:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312008"
+          },
+          {
+            "executionNo": "E0803",
+            "orderNo": "O0803",
+            "execTime": "2026-03-19T11:00:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "心血管内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312008"
+          },
+          {
+            "executionNo": "E0901",
+            "orderNo": "O0901",
+            "execTime": "2026-03-20T08:50:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312009"
+          },
+          {
+            "executionNo": "E0902",
+            "orderNo": "O0902",
+            "execTime": "2026-03-20T09:55:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312009"
+          },
+          {
+            "executionNo": "E0903",
+            "orderNo": "O0903",
+            "execTime": "2026-03-20T11:00:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312009"
+          },
+          {
+            "executionNo": "E0904",
+            "orderNo": "O0904",
+            "execTime": "2026-03-20T12:05:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312009"
+          },
+          {
+            "executionNo": "E0905",
+            "orderNo": "O0905",
+            "execTime": "2026-03-20T13:10:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "骨科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312009"
+          },
+          {
+            "executionNo": "E1001",
+            "orderNo": "O1001",
+            "execTime": "2026-03-21T08:50:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312010"
+          },
+          {
+            "executionNo": "E1002",
+            "orderNo": "O1002",
+            "execTime": "2026-03-21T09:55:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312010"
+          },
+          {
+            "executionNo": "E1003",
+            "orderNo": "O1003",
+            "execTime": "2026-03-21T11:00:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "神经内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312010"
+          },
+          {
+            "executionNo": "E1101",
+            "orderNo": "O1101",
+            "execTime": "2026-03-22T08:50:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312011"
+          },
+          {
+            "executionNo": "E1102",
+            "orderNo": "O1102",
+            "execTime": "2026-03-22T09:55:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312011"
+          },
+          {
+            "executionNo": "E1103",
+            "orderNo": "O1103",
+            "execTime": "2026-03-22T11:00:00+08:00",
+            "execNurse": "王护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312011"
+          },
+          {
+            "executionNo": "E1104",
+            "orderNo": "O1104",
+            "execTime": "2026-03-22T12:05:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "呼吸内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312011"
+          },
+          {
+            "executionNo": "E1201",
+            "orderNo": "O1201",
+            "execTime": "2026-03-23T08:50:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312012"
+          },
+          {
+            "executionNo": "E1202",
+            "orderNo": "O1202",
+            "execTime": "2026-03-23T09:55:00+08:00",
+            "execNurse": "张护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312012"
+          },
+          {
+            "executionNo": "E1203",
+            "orderNo": "O1203",
+            "execTime": "2026-03-23T11:00:00+08:00",
+            "execNurse": "李护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312012"
+          },
+          {
+            "executionNo": "E1204",
+            "orderNo": "O1204",
+            "execTime": "2026-03-23T12:05:00+08:00",
+            "execNurse": "赵护士",
+            "execDept": "消化内科",
+            "execResult": "已执行",
+            "admissionNo": "ZY20260312012"
+          }
+        ],
+        "total": 45
+      }
+    },
+    "note": {
+      "code": "0",
+      "message": "成功",
+      "data": {
+        "rows": [
+          {
+            "noteId": "N0101",
+            "admissionNo": "ZY20260312001",
+            "noteType": "首次病程记录",
+            "noteContent": "患者1号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-12T10:00:00+08:00",
+            "author": "陈医生"
+          },
+          {
+            "noteId": "N0201",
+            "admissionNo": "ZY20260312002",
+            "noteType": "日常病程记录",
+            "noteContent": "患者2号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-13T10:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N0202",
+            "admissionNo": "ZY20260312002",
+            "noteType": "护理记录",
+            "noteContent": "患者2号床，入院后病情平稳，护理记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-13T11:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N0301",
+            "admissionNo": "ZY20260312003",
+            "noteType": "护理记录",
+            "noteContent": "患者3号床，入院后病情平稳，护理记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-14T10:00:00+08:00",
+            "author": "孙医生"
+          },
+          {
+            "noteId": "N0401",
+            "admissionNo": "ZY20260312004",
+            "noteType": "首次病程记录",
+            "noteContent": "患者4号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-15T10:00:00+08:00",
+            "author": "周医生"
+          },
+          {
+            "noteId": "N0402",
+            "admissionNo": "ZY20260312004",
+            "noteType": "日常病程记录",
+            "noteContent": "患者4号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-15T11:00:00+08:00",
+            "author": "周医生"
+          },
+          {
+            "noteId": "N0501",
+            "admissionNo": "ZY20260312005",
+            "noteType": "日常病程记录",
+            "noteContent": "患者5号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-16T10:00:00+08:00",
+            "author": "陈医生"
+          },
+          {
+            "noteId": "N0601",
+            "admissionNo": "ZY20260312006",
+            "noteType": "护理记录",
+            "noteContent": "患者6号床，入院后病情平稳，护理记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-17T10:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N0602",
+            "admissionNo": "ZY20260312006",
+            "noteType": "首次病程记录",
+            "noteContent": "患者6号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-17T11:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N0701",
+            "admissionNo": "ZY20260312007",
+            "noteType": "首次病程记录",
+            "noteContent": "患者7号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-18T10:00:00+08:00",
+            "author": "孙医生"
+          },
+          {
+            "noteId": "N0801",
+            "admissionNo": "ZY20260312008",
+            "noteType": "日常病程记录",
+            "noteContent": "患者8号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-19T10:00:00+08:00",
+            "author": "周医生"
+          },
+          {
+            "noteId": "N0802",
+            "admissionNo": "ZY20260312008",
+            "noteType": "护理记录",
+            "noteContent": "患者8号床，入院后病情平稳，护理记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-19T11:00:00+08:00",
+            "author": "周医生"
+          },
+          {
+            "noteId": "N0901",
+            "admissionNo": "ZY20260312009",
+            "noteType": "护理记录",
+            "noteContent": null,
+            "noteTime": "2026-03-20T10:00:00+08:00",
+            "author": "陈医生"
+          },
+          {
+            "noteId": "N1001",
+            "admissionNo": "ZY20260312010",
+            "noteType": "首次病程记录",
+            "noteContent": "患者10号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-21T10:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N1002",
+            "admissionNo": "ZY20260312010",
+            "noteType": "日常病程记录",
+            "noteContent": "患者10号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-21T11:00:00+08:00",
+            "author": "刘医生"
+          },
+          {
+            "noteId": "N1101",
+            "admissionNo": "ZY20260312011",
+            "noteType": "日常病程记录",
+            "noteContent": "患者11号床，入院后病情平稳，日常病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-22T10:00:00+08:00",
+            "author": "孙医生"
+          },
+          {
+            "noteId": "N1201",
+            "admissionNo": "ZY20260312012",
+            "noteType": "护理记录",
+            "noteContent": "患者12号床，入院后病情平稳，护理记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-23T10:00:00+08:00",
+            "author": "周医生"
+          },
+          {
+            "noteId": "N1202",
+            "admissionNo": "ZY20260312012",
+            "noteType": "首次病程记录",
+            "noteContent": "患者12号床，入院后病情平稳，首次病程记录已记录，嘱护理按医嘱执行并观察。",
+            "noteTime": "2026-03-23T11:00:00+08:00",
+            "author": "周医生"
+          }
+        ],
+        "total": 18
+      }
+    }
+  }
+}

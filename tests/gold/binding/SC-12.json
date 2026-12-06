@@ -1,0 +1,309 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-12",
+  "title": "换药 / 低值耗材 / 床位费 · 混合治疗与按日项目",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "G1-P-060",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-12",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "换药医嘱号直连，执行科室一致",
+      "expected_binding": {
+        "order_no": "O20260325001",
+        "execution_no": "E20260325001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-25 00:00:00+08:00",
+          "discharge_time": "2026-04-01 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1101",
+          "admission_no": "ZY20260312001",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-25 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260325001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260325001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-25 09:40:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260325001",
+            "order_no": "O20260325001",
+            "exec_time": "2026-03-25 09:55:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "换药类治疗绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "换药 / 低值耗材 / 床位费 · 混合治疗与按日项目"
+      }
+    },
+    {
+      "case_id": "G1-P-061",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-12",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "同项目不同规格（大号）单独开立医嘱，靠医嘱号直连区分，不按项目码混为一条",
+      "expected_binding": {
+        "order_no": "O20260325002",
+        "execution_no": "E20260325002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-25 00:00:00+08:00",
+          "discharge_time": "2026-04-01 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1102",
+          "admission_no": "ZY20260312001",
+          "item_code": "0311002",
+          "item_name": "换药（大号）",
+          "amount": "30.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-26 10:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260325002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260325002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0311002",
+            "order_content": "换药（大号），按次",
+            "order_time": "2026-03-26 09:40:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260325002",
+            "order_no": "O20260325002",
+            "exec_time": "2026-03-26 09:55:00+08:00",
+            "exec_nurse": "护士孙",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目码不同规格：医嘱号是唯一可靠锚点",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "换药 / 低值耗材 / 床位费 · 混合治疗与按日项目"
+      }
+    },
+    {
+      "case_id": "G1-P-062",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-12",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "按量耗材医嘱号直连，计费方式一致",
+      "expected_binding": {
+        "order_no": "O20260325003",
+        "execution_no": "E20260325003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-25 00:00:00+08:00",
+          "discharge_time": "2026-04-01 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1103",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-27 09:00:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260325003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260325003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-27 08:50:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260325003",
+            "order_no": "O20260325003",
+            "exec_time": "2026-03-27 08:55:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按量耗材绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "换药 / 低值耗材 / 床位费 · 混合治疗与按日项目"
+      }
+    },
+    {
+      "case_id": "G1-P-063",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-12",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "床位费不带医嘱号，按住院号 + 项目码取唯一候选；医嘱提前一天开立，跨自然日执行",
+      "expected_binding": {
+        "order_no": "O20260325004",
+        "execution_no": "E20260325004",
+        "cross_day": true,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-25 00:00:00+08:00",
+          "discharge_time": "2026-04-01 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1104",
+          "admission_no": "ZY20260312001",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-30 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260325004",
+            "admission_no": "ZY20260312001",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-24 22:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260325004",
+            "order_no": "O20260325004",
+            "exec_time": "2026-03-30 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "住院后段仍按同一条床位医嘱计费",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "换药 / 低值耗材 / 床位费 · 混合治疗与按日项目"
+      }
+    }
+  ]
+}

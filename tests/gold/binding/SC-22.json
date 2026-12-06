@@ -1,0 +1,569 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-22",
+  "title": "费用日期越出住院期间 · 医嘱齐全也不成立",
+  "category": "reject_out_of_stay",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "G1-N-017",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "住院期为 03-14 09:00 ~ 03-22 11:00，费用发生在 03-23 09:00，已出住院期间——即使医嘱与执行记录齐全也不成立",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1401",
+          "admission_no": "ZY20260318003",
+          "item_code": "0301001",
+          "item_name": "静脉输液（含药物配置）",
+          "amount": "12.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-23 09:00:00+08:00",
+          "category_14": "11",
+          "order_no": "O20260314001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314001",
+            "admission_no": "ZY20260318003",
+            "item_code": "0301001",
+            "order_content": "静脉输液（含药物配置），按次",
+            "order_time": "2026-03-22 08:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314001",
+            "order_no": "O20260314001",
+            "exec_time": "2026-03-23 09:10:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "普外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "越期：医嘱在窗口内不代表费用成立，须核住院期间",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-018",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "费用发生在 03-13 08:00，早于入院登记时间 03-14 09:00（急诊先收治后补登记）",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1402",
+          "admission_no": "ZY20260318003",
+          "item_code": "0309002",
+          "item_name": "肌肉注射",
+          "amount": "6.50",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-13 08:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260314002",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314002",
+            "admission_no": "ZY20260318003",
+            "item_code": "0309002",
+            "order_content": "肌肉注射，按次",
+            "order_time": "2026-03-13 07:50:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314002",
+            "order_no": "O20260314002",
+            "exec_time": "2026-03-13 08:05:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "普外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "入院前费用：口径要按住院登记时间核，不能只看医嘱",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-019",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "费用发生在 03-25，出院后第三日，住院期间内无此日",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1403",
+          "admission_no": "ZY20260318003",
+          "item_code": "0302005",
+          "item_name": "血常规检查",
+          "amount": "25.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-25 08:00:00+08:00",
+          "category_14": "08",
+          "order_no": "O20260314003",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314003",
+            "admission_no": "ZY20260318003",
+            "item_code": "0302005",
+            "order_content": "血常规检查，按次",
+            "order_time": "2026-03-22 07:30:00+08:00",
+            "order_dept": "检验科",
+            "order_doctor": "检验科医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314003",
+            "order_no": "O20260314003",
+            "exec_time": "2026-03-25 08:10:00+08:00",
+            "exec_nurse": "护士陈",
+            "exec_dept": "检验科",
+            "exec_result": "已采样",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "出院后补录的检验费：越期",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-020",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "出院次日 03-23 00:00 的床位费，住院期间不含该日",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1404",
+          "admission_no": "ZY20260318003",
+          "item_code": "0304002",
+          "item_name": "床位费（普通病房）",
+          "amount": "45.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-23 00:00:00+08:00",
+          "category_14": "01",
+          "order_no": "",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314004",
+            "admission_no": "ZY20260318003",
+            "item_code": "0304002",
+            "order_content": "床位费（普通病房），按日",
+            "order_time": "2026-03-21 22:00:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!5"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314004",
+            "order_no": "O20260314004",
+            "exec_time": "2026-03-23 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "普外科",
+            "exec_result": "已登记",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日项目越期一天也要拒判",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-021",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "费用发生在 03-14 07:00，早于入院登记 09:00（急诊先开医嘱后补住院登记）",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1405",
+          "admission_no": "ZY20260318003",
+          "item_code": "0311002",
+          "item_name": "换药（中号）",
+          "amount": "20.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-14 07:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260314005",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314005",
+            "admission_no": "ZY20260318003",
+            "item_code": "0311002",
+            "order_content": "换药（中号），按次",
+            "order_time": "2026-03-13 09:40:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!6"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314005",
+            "order_no": "O20260314005",
+            "exec_time": "2026-03-14 07:05:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "普外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "急诊先开医嘱的情形，费用仍要落在住院期间内",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-022",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "03-24 的监测费，出院后一日",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1406",
+          "admission_no": "ZY20260318003",
+          "item_code": "0307003",
+          "item_name": "生命体征监测",
+          "amount": "6.00",
+          "charge_type": "按日",
+          "occurred_at": "2026-03-24 00:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260314006",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314006",
+            "admission_no": "ZY20260318003",
+            "item_code": "0307003",
+            "order_content": "生命体征监测，按日",
+            "order_time": "2026-03-21 21:00:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "值班医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!7"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314006",
+            "order_no": "O20260314006",
+            "exec_time": "2026-03-24 00:00:00+08:00",
+            "exec_nurse": "护士长王",
+            "exec_dept": "普外科",
+            "exec_result": "已监测",
+            "source_row_ref": "护理执行!7"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按日监测越期",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-023",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "手术费记在 03-23，出院为 03-22 11:00，费用越出住院期间",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1407",
+          "admission_no": "ZY20260318003",
+          "item_code": "0312004",
+          "item_name": "手术费（腹腔镜阑尾切除）",
+          "amount": "1800.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-23 10:00:00+08:00",
+          "category_14": "12",
+          "order_no": "O20260314007",
+          "source_row_ref": "费用明细!8"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314007",
+            "admission_no": "ZY20260318003",
+            "item_code": "0312004",
+            "order_content": "手术费（腹腔镜阑尾切除），按次",
+            "order_time": "2026-03-21 08:30:00+08:00",
+            "order_dept": "手术室",
+            "order_doctor": "主刀医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!8"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314007",
+            "order_no": "O20260314007",
+            "exec_time": "2026-03-23 12:30:00+08:00",
+            "exec_nurse": "器械护士孙",
+            "exec_dept": "手术室",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!8"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "大额费用越期同样拒判，不得因金额大就放过",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    },
+    {
+      "case_id": "G1-N-024",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-22",
+      "category": "reject_out_of_stay",
+      "expected_verdict": "rejected",
+      "expected_basis": "03-23 的雾化费，出院次日",
+      "expected_binding": {
+        "order_no": "",
+        "execution_no": "",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [],
+        "exact_key": "",
+        "candidates": []
+      },
+      "is_negative": true,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260318003",
+          "admit_time": "2026-03-14 09:00:00+08:00",
+          "discharge_time": "2026-03-22 11:00:00+08:00",
+          "dept": "普外科"
+        },
+        "fee_line": {
+          "fee_line_id": "F1408",
+          "admission_no": "ZY20260318003",
+          "item_code": "0306001",
+          "item_name": "雾化吸入",
+          "amount": "18.00",
+          "charge_type": "按次",
+          "occurred_at": "2026-03-23 09:00:00+08:00",
+          "category_14": "09",
+          "order_no": "O20260314008",
+          "source_row_ref": "费用明细!9"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314008",
+            "admission_no": "ZY20260318003",
+            "item_code": "0306001",
+            "order_content": "雾化吸入，按次",
+            "order_time": "2026-03-21 08:30:00+08:00",
+            "order_dept": "普外科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!9"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314008",
+            "order_no": "O20260314008",
+            "exec_time": "2026-03-23 09:10:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "普外科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!9"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "常规治疗费越期",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "费用日期越出住院期间 · 医嘱齐全也不成立"
+      }
+    }
+  ]
+}

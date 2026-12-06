@@ -1,0 +1,459 @@
+{
+  "dataset": "G1-binding",
+  "scenario_id": "SC-03",
+  "title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用",
+  "category": "bind_exact_order_with_execution",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "G1-P-014",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "医嘱号直连；按量计费，费用行计费方式与医嘱内容判出的计费方式一致；执行记录存在",
+      "expected_binding": {
+        "order_no": "O20260314001",
+        "execution_no": "E20260314001",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F201",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-14 09:05:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260314001",
+          "source_row_ref": "费用明细!2"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-14 08:50:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314001",
+            "order_no": "O20260314001",
+            "exec_time": "2026-03-14 09:00:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!2"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "低值耗材最常见的形态",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    },
+    {
+      "case_id": "G1-P-015",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "同一医嘱第二次领用，金额为两支；按量计费下数量与金额一致，执行记录取就近的一条",
+      "expected_binding": {
+        "order_no": "O20260314001",
+        "execution_no": "E20260314002",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F202",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "6.40",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-14 10:30:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260314001",
+          "source_row_ref": "费用明细!3"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-14 08:50:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314002",
+            "order_no": "O20260314001",
+            "exec_time": "2026-03-14 10:25:00+08:00",
+            "exec_nurse": "护士张",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!3"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "按量项目按次领用，医嘱同一条、执行多条，按时间就近匹配",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    },
+    {
+      "case_id": "G1-P-016",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "费用行不带医嘱号，按住院号 + 项目码取候选；同一医嘱覆盖多日领用，命中唯一医嘱",
+      "expected_binding": {
+        "order_no": "O20260314001",
+        "execution_no": "E20260314003",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "项目码",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F203",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-16 09:05:00+08:00",
+          "category_14": "07",
+          "order_no": "",
+          "source_row_ref": "费用明细!4"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314001",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-14 08:50:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!2"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314003",
+            "order_no": "O20260314001",
+            "exec_time": "2026-03-16 09:00:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!4"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目多日领用只要医嘱唯一就不构成歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    },
+    {
+      "case_id": "G1-P-017",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "项目码不同的一次性耗材，医嘱号直连，执行科室一致",
+      "expected_binding": {
+        "order_no": "O20260314002",
+        "execution_no": "E20260314004",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F204",
+          "admission_no": "ZY20260312001",
+          "item_code": "0316011",
+          "item_name": "一次性吸痰管",
+          "amount": "12.00",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-17 14:20:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260314002",
+          "source_row_ref": "费用明细!5"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314002",
+            "admission_no": "ZY20260312001",
+            "item_code": "0316011",
+            "order_content": "一次性吸痰管（低值耗材），按量",
+            "order_time": "2026-03-17 14:00:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "李医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!3"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314004",
+            "order_no": "O20260314002",
+            "exec_time": "2026-03-17 14:15:00+08:00",
+            "exec_nurse": "护士李",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!5"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同族耗材靠医嘱号与项目码各自绑定",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    },
+    {
+      "case_id": "G1-P-018",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "同一项目二次开立医嘱；本笔带医嘱号，直连 03-18 开立的那条，不受 03-14 那条影响",
+      "expected_binding": {
+        "order_no": "O20260314003",
+        "execution_no": "E20260314005",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F205",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-18 08:50:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260314003",
+          "source_row_ref": "费用明细!6"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-18 08:40:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314005",
+            "order_no": "O20260314003",
+            "exec_time": "2026-03-18 08:45:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目多次开立时，医嘱号直连即可消歧，不判歧义",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    },
+    {
+      "case_id": "G1-P-019",
+      "dataset": "G1-binding",
+      "scenario_id": "SC-03",
+      "category": "bind_exact_order_with_execution",
+      "expected_verdict": "bound",
+      "expected_basis": "同项目二次开立医嘱，本笔带医嘱号直连 03-18 开立的那条；执行记录在费用当天，科室一致",
+      "expected_binding": {
+        "order_no": "O20260314003",
+        "execution_no": "E20260314005",
+        "cross_day": false,
+        "charge_type_inferred": false,
+        "layers": [
+          "精确键",
+          "时间窗",
+          "计费方式",
+          "执行人"
+        ],
+        "exact_key": "医嘱号",
+        "candidates": []
+      },
+      "is_negative": false,
+      "input": {
+        "admission": {
+          "admission_no": "ZY20260312001",
+          "admit_time": "2026-03-14 00:00:00+08:00",
+          "discharge_time": "2026-03-21 00:00:00+08:00",
+          "dept": "呼吸内科"
+        },
+        "fee_line": {
+          "fee_line_id": "F206",
+          "admission_no": "ZY20260312001",
+          "item_code": "0303009",
+          "item_name": "一次性注射器",
+          "amount": "3.20",
+          "charge_type": "按量",
+          "occurred_at": "2026-03-19 09:05:00+08:00",
+          "category_14": "07",
+          "order_no": "O20260314003",
+          "source_row_ref": "费用明细!7"
+        },
+        "orders": [
+          {
+            "order_no": "O20260314003",
+            "admission_no": "ZY20260312001",
+            "item_code": "0303009",
+            "order_content": "一次性注射器（低值耗材），按量",
+            "order_time": "2026-03-18 08:40:00+08:00",
+            "order_dept": "呼吸内科",
+            "order_doctor": "周医生",
+            "order_status": "有效",
+            "source_row_ref": "医嘱!4"
+          }
+        ],
+        "executions": [
+          {
+            "execution_no": "E20260314005",
+            "order_no": "O20260314003",
+            "exec_time": "2026-03-18 08:45:00+08:00",
+            "exec_nurse": "护士王",
+            "exec_dept": "呼吸内科",
+            "exec_result": "完成",
+            "source_row_ref": "护理执行!6"
+          }
+        ]
+      },
+      "annotation": {
+        "note": "同项目多次开立时医嘱号直连即可消歧，不判歧义（无医嘱号的多解见 SC-24）",
+        "annotator_role": "住院收费处收费员",
+        "reviewer_role": "住院收费处收费组长",
+        "arbitration": "初标与复核结论不一致时，由住院收费处收费组长仲裁；仲裁结论即本条期望，不得事后改写",
+        "source": "手工构造场景（按院内导出字段形态），非院内真实导出；期望判定由人工逐条撰写",
+        "scenario_title": "一次性注射器 / 吸痰管（按量）· 低值耗材领用"
+      }
+    }
+  ]
+}
